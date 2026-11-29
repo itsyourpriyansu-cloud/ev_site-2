@@ -1027,10 +1027,14 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 @keyframes bar-rise { from { transform: scaleY(0); } }
 .rng-viz .kwbar { --bar-h: 168px; width: 48px; }
 .rng.is-current .rng-viz .kwbar { box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--color-green-5), 0 0 40px -6px rgb(22 177 76 / .55); }
-.lu-hero { overflow: clip; }
+.lu-hero { --lu-top: clamp(620px, 92svh, 960px); overflow: clip; }
+.lu-media { position: absolute; top: calc(var(--h-header) - 8px); left: 0; right: 0; z-index: -1; height: calc(var(--lu-top) - var(--h-header)); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+/* sized by height so the cabinet is never cropped; the render's empty left fades into the hero */
+.lu-media img { position: absolute; top: 0; right: 0; width: auto; max-width: none; height: 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 40%); mask-image: linear-gradient(90deg, transparent, #000 40%); }
 .lu-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 45% at 50% 100%, rgb(22 177 76 / .3), transparent 72%); }
 .lu-in { display: grid; gap: clamp(32px, 5vh, 56px); width: 100%; padding-top: calc(var(--h-header) + clamp(32px, 7vh, 88px)); padding-bottom: clamp(24px, 4vh, 40px); }
-.lu-copy { display: grid; justify-items: start; gap: 20px; max-width: 62rem; }
+.lu-copy { display: grid; align-content: center; justify-items: start; gap: 24px; max-width: min(40rem, 52%); min-height: calc(var(--lu-top) - var(--h-header) - clamp(96px, 16vh, 168px)); }
+.lu-copy .page-title { font-size: clamp(44px, 5.4vw, 92px); }
 .lu-stage { --lu-h: clamp(240px, 40svh, 420px); display: flex; gap: 12px; }
 .lu-group { flex: var(--n) 1 0; display: grid; grid-template-rows: auto 1fr; gap: 18px; padding-top: 14px; border-top: 1px solid rgb(214 241 219 / .2); }
 .lu-g { display: flex; align-items: center; gap: 10px; font: 600 14px var(--font-inter); color: var(--color-green-1); }
@@ -1057,6 +1061,8 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
   .sheet-side { position: static; }
   .sheet-side ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .apps, .rng-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lu-media { display: none; }
+  .lu-copy { max-width: none; min-height: 0; }
   .lu-stage { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--s-contain) * -1); padding-inline: var(--s-contain); }
   .lu-stage::-webkit-scrollbar { display: none; }
   .lu-group { flex: none; width: calc(var(--n) * 168px); scroll-snap-align: start; }

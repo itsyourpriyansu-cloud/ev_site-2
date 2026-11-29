@@ -1012,7 +1012,9 @@
                 }
               ]
             }
-          ]
+          ],
+          "image": "/assets/img/tech/neo-xray-hero.webp",
+          "imageAlt": "Envizon NEO Smart Series DC fast charger with its front shell shown as see-through glass, revealing power modules, controller and wiring (illustrative render)"
         },
         {
           "type": "cards",

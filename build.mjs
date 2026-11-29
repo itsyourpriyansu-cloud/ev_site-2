@@ -81,7 +81,9 @@ function lineupHero(s) {
     const inner = `${kwBar(it.kw)}<b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
     return `<li>${it.quote ? `<button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="${esc(it.quote)}" aria-label="${esc(`${it.kw}, ${it.label}: request specifications`)}">${inner}</button>` : `<a class="lu-item" href="${esc(it.href)}" aria-label="${esc(`${it.kw}, ${it.label}: view specifications`)}">${inner}</a>`}</li>`;
   };
+  // the X-ray render sits right with an empty left for the headline; the kW bars follow where it fades out
   return `<section class="page-hero lu-hero" id="top">
+  ${s.image ? `<div class="lu-media">${img({ src: s.image, alt: s.imageAlt }, 'fetchpriority="high" width="2560" height="1440"')}</div>` : ''}
   <div class="wrap lu-in">
     <div class="lu-copy">
       <h1 class="page-title">${lines(s.title)}</h1>
@@ -399,7 +401,7 @@ for (const pg of P.pages.filter(p => p.status !== 'BLOCKED')) {
   const trail = [[NAMES[pg.route] || pg.title]];
   const main = live(pg.sections).map(s => render(s, pg, trail)).join('\n');
   const h = pg.sections.find(s => s.type === 'hero');
-  const heroImg = pg.status === 'PAGE_PENDING' || h?.lineup ? null : pic('hero-' + pg.route, h?.image, '').src;
+  const heroImg = pg.status === 'PAGE_PENDING' ? null : h?.lineup ? h.image || null : pic('hero-' + pg.route, h?.image, '').src;
   written.push(page({ route: pg.route, title: pg.title, description: pg.description, main, heroImg, trail: [[NAMES[pg.route] || pg.title, `/${pg.route}/`]], navRoute: [pg.route] }));
 }
 for (const p of products) {

@@ -821,7 +821,6 @@
     "capabilities": {
       "type": "table",
       "id": "capabilities",
-      "eyebrow": "Beyond the hardware",
       "title": "Hardware backed by deployment.",
       "intro": "You need a working charging site, from design to day-to-day operation. That's what we deliver.",
       "image": "/assets/img/deployment-cutaway.webp",
@@ -860,7 +859,6 @@
     "stages": {
       "type": "rows",
       "id": "process",
-      "eyebrow": "Turnkey execution",
       "title": "From site assessment to documented handover.",
       "intro": "A structured, end-to-end approach that takes every project from feasibility and planning to commissioning and operational readiness.",
       "image": "/assets/img/delivery-team.webp",
@@ -899,7 +897,6 @@
       "id": "ecosystem",
       "tone": "soft",
       "cols": 4,
-      "eyebrow": "Our business ecosystem",
       "title": "An integrated network. One connected EV ecosystem.",
       "intro": "Envizon EV is the central business and technology integrator, bringing together technology, marketing, distribution and software.",
       "items": [
@@ -928,8 +925,7 @@
     "connected": {
       "type": "chips",
       "id": "connected",
-      "eyebrow": "Connected. Compatible. Controlled.",
-      "title": "Every NEO charger, network-ready.",
+      "title": "Connected. Compatible. Controlled.",
       "items": [
         "OCPP 1.6 communication",
         "RFID & QR authentication",
@@ -1023,7 +1019,6 @@
           "id": "range",
           "tone": "dark",
           "layout": "split",
-          "eyebrow": "The portfolio",
           "title": "NEO Smart Series.",
           "intro": "Dual-output CCS2 DC fast chargers on one platform: field-upgradable power modules, ≥ 95% peak efficiency and IP55 outdoor enclosures. The 480 kW model for high-capacity sites is quoted on request.",
           "items": [
@@ -1042,16 +1037,14 @@
           "type": "cards",
           "id": "by-site",
           "layout": "split",
-          "eyebrow": "By site",
           "title": "Matched to where vehicles stop.",
           "items": [
             {
               "slot": "dc-30",
               "image": "/assets/img/charger-60.webp",
               "imageAlt": "DC fast charger at an office forecourt (illustrative render)",
-              "eyebrow": "60–120 kW",
               "title": "Urban & commercial",
-              "text": "Urban charging, retail, hospitality and commercial sites.",
+              "text": "60–120 kW. Urban charging, retail, hospitality and commercial sites.",
               "links": [
                 {
                   "label": "NEO Smart Series 60/120 kW",
@@ -1068,9 +1061,8 @@
               "slot": "dc-60-120",
               "image": "/assets/img/charger-120.webp",
               "imageAlt": "DC chargers at a highway rest stop (illustrative render)",
-              "eyebrow": "180–240 kW",
               "title": "Fleet & highway",
-              "text": "Fleet depots, logistics hubs and highway stops.",
+              "text": "180–240 kW. Fleet depots, logistics hubs and highway stops.",
               "links": [
                 {
                   "label": "NEO Smart Series 180/240 kW",
@@ -1087,9 +1079,8 @@
               "slot": "dc-180-360",
               "image": "/assets/img/charger-240.webp",
               "imageAlt": "High-power DC chargers at a large charging hub (illustrative render)",
-              "eyebrow": "360 kW",
               "title": "Larger hubs",
-              "text": "High-capacity hubs, heavy-fleet depots and intercity corridors.",
+              "text": "360 kW. High-capacity hubs, heavy-fleet depots and intercity corridors.",
               "links": [
                 {
                   "label": "NEO Smart Series 360 kW",
@@ -1107,8 +1098,7 @@
         {
           "type": "table",
           "id": "compare",
-          "eyebrow": "Compare",
-          "title": "Side by side.",
+          "title": "Compare the NEO range side by side.",
           "intro": "Shared across the range: 150–1000 V DC, CCS2 with 5.5 m cables, 10.1-inch touch display, OCPP 1.6J, IP55 and IK10.",
           "head": [
             "Specification",
@@ -1167,7 +1157,6 @@
         },
         {
           "type": "chips",
-          "eyebrow": "Solutions by application",
           "title": "One technology. Multiple applications.",
           "items": [
             {
@@ -1284,7 +1273,6 @@
             {
               "id": "commercial",
               "eyebrow": "Commercial & retail",
-              "headline": "Charging that brings customers back.",
               "text": "Shopping centres, retail destinations, hospitality and business establishments. DC charging adds value for customers and visitors while they shop, stay or meet.",
               "bullets": [
                 "Footfall and dwell-time based sizing",
@@ -1321,7 +1309,6 @@
             {
               "id": "fleets",
               "eyebrow": "Fleet & logistics",
-              "headline": "Charging built around vehicle utilisation.",
               "text": "Fleet depots, logistics hubs, corporate fleets and commercial vehicles. We plan charging around duty cycles and shift patterns, so vehicles leave charged and the connection is never overloaded.",
               "bullets": [
                 "Duty-cycle and utilisation analysis",
@@ -1358,7 +1345,6 @@
             {
               "id": "public",
               "eyebrow": "Public charging networks",
-              "headline": "Connected charging across the city.",
               "text": "Public charging hubs, urban locations and parking facilities. Chargers join your network over OCPP, and drivers find, start and pay for sessions in the app.",
               "bullets": [
                 "OCPP 1.6J, upgradable to OCPP 2.x",
@@ -1395,7 +1381,6 @@
             {
               "id": "highway",
               "eyebrow": "Highway & transport corridors",
-              "headline": "High-power charging where long trips stop.",
               "text": "National highways, intercity routes and high-traffic locations. Strategically placed high-power DC charging makes long-distance electric travel practical.",
               "bullets": [
                 "180–360 kW for short stops",
@@ -1432,7 +1417,6 @@
             {
               "id": "industrial",
               "eyebrow": "Industrial & infrastructure",
-              "headline": "Charging built into larger projects.",
               "text": "Industrial facilities, transport terminals and infrastructure developments. We integrate DC charging into the wider electrical and civil scope, from load study to commissioning.",
               "bullets": [
                 "Load studies, site layouts and BOM",
@@ -1479,7 +1463,6 @@
           "slot": "hub-concept",
           "image": "/assets/img/night-canopy.webp",
           "imageAlt": "A multi-bay EV charging hub at night (illustrative render)",
-          "eyebrow": "The destination hub concept",
           "title": "4 machines. 8 bays. One connected destination.",
           "intro": "A scalable hub that serves many vehicles at once, backed by integrated infrastructure, intelligent software and centralised operations.",
           "items": [
@@ -1509,30 +1492,25 @@
           "id": "services",
           "tone": "soft",
           "cols": 4,
-          "eyebrow": "Our solutions",
           "title": "Four connected services. One complete charging ecosystem.",
           "items": [
             {
               "icon": "plug",
-              "eyebrow": "01 · Equipment",
               "title": "EV chargers & accessories",
               "text": "High-performance charging equipment for diverse applications."
             },
             {
               "icon": "tools",
-              "eyebrow": "02 · Deployment",
               "title": "Installation & commissioning",
               "text": "End-to-end infrastructure setup, installation and commissioning."
             },
             {
               "icon": "protocol",
-              "eyebrow": "03 · Digital",
               "title": "CMS, apps & payments",
               "text": "Connected platforms for charger management, customer access and payments."
             },
             {
               "icon": "pulse",
-              "eyebrow": "04 · Operations",
               "title": "Monitoring & maintenance",
               "text": "Continuous monitoring, technical assistance and ongoing maintenance."
             }
@@ -1543,31 +1521,26 @@
           "type": "cards",
           "id": "digital",
           "cols": 4,
-          "eyebrow": "Digital charging",
           "title": "A connected customer and operator experience.",
           "intro": "One platform connects EV users, chargers and operators through software, real-time monitoring and payments.",
           "items": [
             {
               "icon": "phone",
-              "eyebrow": "01",
               "title": "Customer app",
               "text": "Discover stations, authenticate, start sessions, track charging and pay."
             },
             {
               "icon": "sliders",
-              "eyebrow": "02",
               "title": "CMS / CPMS",
               "text": "Tariffs and sessions, real-time monitoring and control, reports, billing and settlements."
             },
             {
               "icon": "clipboard",
-              "eyebrow": "03",
               "title": "Operator tools",
               "text": "Incident tracking and resolution, performance tracking and reconciled transaction records."
             },
             {
               "icon": "pulse",
-              "eyebrow": "04",
               "title": "Site connectivity",
               "text": "Charger status, energy and fault monitoring, remote session commands and device management."
             }
@@ -1578,7 +1551,6 @@
           "id": "support",
           "tone": "soft",
           "cols": 4,
-          "eyebrow": "Service & support",
           "title": "More than hardware. Support for the whole lifecycle.",
           "intro": "Charging infrastructure is a long-term investment. Its value depends on dependable service as much as on the equipment.",
           "items": [
@@ -1606,8 +1578,7 @@
         },
         {
           "type": "faq",
-          "eyebrow": "FAQ",
-          "title": "Common questions.",
+          "title": "Common questions about charging projects.",
           "items": [
             {
               "q": "Do you only supply chargers, or install them too?",
@@ -1654,7 +1625,6 @@
       "sections": [
         {
           "type": "hero",
-          "eyebrow": "Partner with Envizon EV",
           "title": "Growing together. Powering the future.",
           "sub": "The EV market offers opportunities across technology, manufacturing, infrastructure and mobility. We connect manufacturers, technology partners and distribution networks to expand reach and speed up adoption.",
           "chips": [
@@ -1713,7 +1683,6 @@
         {
           "type": "rows",
           "id": "opportunity",
-          "eyebrow": "The opportunity",
           "title": "Four ways to earn from one relationship.",
           "intro": "Build a local business across product sales, project delivery and ongoing service.",
           "image": "/assets/img/opportunity-network.webp",
@@ -1746,8 +1715,7 @@
           "type": "cards",
           "id": "value",
           "tone": "soft",
-          "eyebrow": "Partner value",
-          "title": "What you get.",
+          "title": "What partners get.",
           "cols": 3,
           "items": [
             {
@@ -1770,7 +1738,6 @@
         {
           "type": "cards",
           "id": "models",
-          "eyebrow": "Partnership models",
           "title": "Choose the model that fits you.",
           "intro": "Match the commercial model to your capabilities, capital and customer relationships.",
           "cols": 3,
@@ -1779,8 +1746,7 @@
               "image": "/assets/img/model-distributor.webp",
               "imageAlt": "Isometric showroom and warehouse stocked with chargers (illustrative render)",
               "contain": true,
-              "eyebrow": "Model A",
-              "title": "Authorised Distributor",
+              "title": "Model A: Authorised Distributor",
               "meta": [
                 [
                   "You bring",
@@ -1801,8 +1767,7 @@
               "image": "/assets/img/model-turnkey.webp",
               "imageAlt": "Isometric site with an excavator, trenching and chargers being installed (illustrative render)",
               "contain": true,
-              "eyebrow": "Model B",
-              "title": "Turnkey Delivery Partner",
+              "title": "Model B: Turnkey Delivery Partner",
               "meta": [
                 [
                   "You bring",
@@ -1822,8 +1787,7 @@
               "image": "/assets/img/gen/seg-cpo.webp",
               "imageAlt": "Isometric public charging hub with DC chargers (illustrative render)",
               "contain": true,
-              "eyebrow": "Model C",
-              "title": "Site Operator / Revenue Share",
+              "title": "Model C: Site Operator / Revenue Share",
               "meta": [
                 [
                   "You bring",
@@ -1843,8 +1807,7 @@
         },
         {
           "type": "callout",
-          "eyebrow": "Optional model D",
-          "title": "Sole operator / managed CPO.",
+          "title": "Optional model D: sole operator / managed CPO.",
           "bullets": [
             "Envizon EV or a designated operating entity manages agreed day-to-day operations, customer support, maintenance coordination and performance reporting.",
             "The commercial structure can be a fixed management fee, a revenue share or a hybrid. Exclusivity and territory depend on the contract."
@@ -1854,7 +1817,6 @@
           "type": "cards",
           "id": "range",
           "tone": "dark",
-          "eyebrow": "What you'll sell",
           "title": "A DC range for every scale.",
           "items": [
             {
@@ -1877,7 +1839,6 @@
         {
           "type": "cards",
           "id": "pricing",
-          "eyebrow": "How we price",
           "title": "Three prices, so the scope is always clear.",
           "intro": "Equipment, project delivery and recurring services are always quoted separately.",
           "cols": 3,
@@ -1886,7 +1847,6 @@
               "image": "/assets/img/price-equipment.webp",
               "imageAlt": "Charger and electric SUV on a plinth (illustrative render)",
               "contain": true,
-              "eyebrow": "1",
               "title": "Equipment price",
               "text": "Charger model + power rating + connector/cable + connectivity + optional pedestal or protection."
             },
@@ -1894,7 +1854,6 @@
               "image": "/assets/img/price-project.webp",
               "imageAlt": "Cutaway of trenching, cabling and an electrical panel (illustrative render)",
               "contain": true,
-              "eyebrow": "2",
               "title": "Project price",
               "text": "Equipment + design + installation + civil/electrical works + utility upgrades + commissioning + taxes."
             },
@@ -1902,7 +1861,6 @@
               "image": "/assets/img/price-recurring.webp",
               "imageAlt": "Laptops, servers and a cloud symbol (illustrative render)",
               "contain": true,
-              "eyebrow": "3",
               "title": "Recurring price",
               "text": "AMC / preventive maintenance + remote support + CMS/software + payment fees + site operations, where applicable.",
               "slot": "par-recurring"
@@ -1914,7 +1872,6 @@
           "type": "cards",
           "id": "site-partnerships",
           "tone": "soft",
-          "eyebrow": "Site partnerships",
           "title": "Who brings what, and how revenue is shared.",
           "cols": 2,
           "items": [
@@ -1932,7 +1889,6 @@
         },
         {
           "type": "flow",
-          "eyebrow": "Revenue waterfall",
           "title": "From receipts to payouts.",
           "items": [
             {
@@ -1954,7 +1910,6 @@
         },
         {
           "type": "callout",
-          "eyebrow": "Agreed up front",
           "title": "Commercial terms we lock down.",
           "bullets": [
             "The revenue split and what it applies to: gross receipts, net receipts, or profit after defined costs.",
@@ -1965,7 +1920,6 @@
         {
           "type": "rows",
           "id": "support",
-          "eyebrow": "Partner support",
           "title": "You're never on your own.",
           "intro": "Product knowledge, delivery guidance and service coordination behind every customer relationship.",
           "image": "/assets/img/support-hub.webp",
@@ -1998,7 +1952,6 @@
           "type": "rows",
           "id": "first-90-days",
           "tone": "soft",
-          "eyebrow": "Territory activation",
           "title": "Your first 90 days.",
           "intro": "From commercial alignment to pipeline, pilots and repeatable delivery.",
           "image": "/assets/img/activation-roadmap.webp",
@@ -2028,7 +1981,6 @@
         },
         {
           "type": "chips",
-          "eyebrow": "What we track together",
           "title": "The partner success dashboard.",
           "items": [
             "Qualified leads",
@@ -2046,7 +1998,6 @@
         {
           "type": "rows",
           "id": "next-steps",
-          "eyebrow": "Next steps",
           "title": "Agree the territory, model and terms.",
           "items": [
             {
@@ -2069,8 +2020,7 @@
         },
         {
           "type": "faq",
-          "eyebrow": "FAQ",
-          "title": "Partner questions.",
+          "title": "Questions partners ask.",
           "items": [
             {
               "q": "Who can become a partner?",
@@ -2147,7 +2097,6 @@
           "type": "cards",
           "id": "who-we-are",
           "cols": 4,
-          "eyebrow": "Who we are",
           "title": "Your partner in EV infrastructure.",
           "intro": "Enabling India's electric mobility transition, from a single charger to a high-power network.",
           "items": [
@@ -2198,18 +2147,15 @@
           "id": "purpose",
           "tone": "soft",
           "cols": 2,
-          "eyebrow": "Vision & mission",
           "title": "Shaping the EV charging landscape.",
           "intro": "Electric mobility is reshaping transport, energy and infrastructure. We are building the technology and infrastructure to support it, from individual charging points to high-power networks.",
           "items": [
             {
-              "eyebrow": "Our vision",
-              "title": "Accessible charging across India.",
+              "title": "Our vision",
               "text": "To enable accessible charging across India through dependable charging technology and intelligent infrastructure."
             },
             {
-              "eyebrow": "Our mission",
-              "title": "Performance, safety, support.",
+              "title": "Our mission",
               "text": "To deliver high-performance EV charging solutions built on safety, technological innovation and dependable customer support."
             }
           ]
@@ -2218,42 +2164,35 @@
           "type": "cards",
           "id": "why",
           "cols": 3,
-          "eyebrow": "Why Envizon EV",
           "title": "Intelligent technology. Dependable performance.",
           "items": [
             {
               "icon": "bolt",
-              "eyebrow": "01",
               "title": "High-power DC charging",
               "text": "A DC portfolio from 30 to 360 kW for diverse vehicle segments and charging needs."
             },
             {
               "icon": "protocol",
-              "eyebrow": "02",
               "title": "Intelligent technology",
               "text": "Proprietary software for monitoring, operations, customer support and payments."
             },
             {
               "icon": "package",
-              "eyebrow": "03",
               "title": "Made in India",
               "text": "A strong domestic manufacturing base, with technology and manufacturing collaborations."
             },
             {
               "icon": "key",
-              "eyebrow": "04",
               "title": "Smart connectivity",
               "text": "OCPP communication, RFID and QR authentication, app access and multiple network options."
             },
             {
               "icon": "trend",
-              "eyebrow": "05",
               "title": "Scalable infrastructure",
               "text": "From single commercial installations to fleet depots, public hubs and high-power networks."
             },
             {
               "icon": "support",
-              "eyebrow": "06",
               "title": "Lifecycle support",
               "text": "Installation, commissioning, preventive maintenance, troubleshooting and technical support."
             }
@@ -2269,7 +2208,6 @@
         },
         {
           "type": "chips",
-          "eyebrow": "Standards",
           "title": "Built to recognised standards.",
           "intro": "The NEO Smart Series is designed to these standards. Certificates are shared per model on request.",
           "items": [
@@ -2306,7 +2244,6 @@
       "sections": [
         {
           "type": "hero",
-          "eyebrow": "Contact",
           "title": "Talk to Envizon EV.",
           "sub": "Tell us what you need. The right team will get back to you.",
           "ctas": [
@@ -2328,8 +2265,7 @@
         {
           "type": "cards",
           "id": "enquiries",
-          "eyebrow": "How can we help?",
-          "title": "Pick a starting point.",
+          "title": "How can we help?",
           "cols": 3,
           "items": [
             {
@@ -2403,7 +2339,6 @@
         {
           "type": "flow",
           "id": "next",
-          "eyebrow": "What happens next",
           "title": "Three steps from enquiry to plan.",
           "status": "PROPOSED",
           "items": [
@@ -2434,7 +2369,6 @@
       "sections": [
         {
           "type": "hero",
-          "eyebrow": "Legal",
           "title": "Privacy Policy",
           "sub": "This policy is being finalised with our legal team and will be published here before enquiry forms go live."
         }
@@ -2448,7 +2382,6 @@
       "sections": [
         {
           "type": "hero",
-          "eyebrow": "Legal",
           "title": "Terms of Use",
           "sub": "These terms are being finalised with our legal team and will be published here before launch."
         }

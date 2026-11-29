@@ -18,7 +18,7 @@ const [mStart] = cut('<main id="main">', '</main>');
 const mEnd = shell.indexOf('</main>') + '</main>'.length;
 const HEAD = shell.slice(0, hEnd), PRE = shell.slice(hEnd, mStart), POST = shell.slice(mEnd);
 const KNOB = shell.match(/<span class="bp-knob" aria-hidden="true">[\s\S]*?<\/i><\/span>/)?.[0];
-const FOOT_CTA = /(<span class="ft-h">Get Started with Us<\/span>\s*)<h2>[\s\S]*?<\/h2>\s*<button type="button" class="btn-pill" data-quote="GENERAL">Get a Quote<\/button>/;
+const FOOT_CTA = /(<div class="ft-cta">\s*<div>\s*)<h2>[\s\S]*?<\/h2>\s*<button type="button" class="btn-pill" data-quote="GENERAL">Get a Quote<\/button>/;
 if (!KNOB || !FOOT_CTA.test(POST)) throw new Error('shell changed: primary-button knob or footer CTA not found');
 
 // ---------- helpers ----------
@@ -57,7 +57,7 @@ function btn(c, { dark = false, small = false, large = false } = {}) {
 }
 const ctaRow = (list, o) => list?.length ? `<div class="cta-row">${list.map(c => btn(c, o)).join('')}</div>` : '';
 
-const h2 = s => s.eyebrow ? `<h2>${esc(s.eyebrow)}<span class="accent">${esc(s.title)}</span></h2>` : `<h2>${esc(s.title)}</h2>`;
+const h2 = s => `<h2>${esc(s.title)}</h2>`; // one plain heading per section: no eyebrows, no two-tone split (owner call)
 const head = (s, cta, dark) => `<div class="head-row"><div class="head-copy">${h2(s)}${s.intro ? `<p class="head-note">${esc(s.intro)}</p>` : ''}</div>${btn(cta, { dark })}</div>`;
 const section = (s, inner, extra = '') => {
   const tone = s.tone === 'dark' ? ' dark' : s.tone === 'soft' ? ' soft' : '';
@@ -78,7 +78,7 @@ function lineupHero(s) {
   const tallest = Math.max(...items.map(i => +(wh(i.image).match(/height="(\d+)"/)?.[1] || 1)));
   const item = it => {
     const h = +(wh(it.image).match(/height="(\d+)"/)?.[1] || tallest);
-    const inner = `<img src="${esc(it.image)}" alt="" ${wh(it.image)} style="--h:${(h / tallest).toFixed(3)}"><b>${esc(it.kw)}</b><small>${esc(it.label)}</small>${it.quote ? '<em>Specs on request</em>' : ''}`;
+    const inner = `<img src="${esc(it.image)}" alt="" ${wh(it.image)} style="--h:${(h / tallest).toFixed(3)}"><b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
     return `<li>${it.quote ? `<button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="${esc(it.quote)}" aria-label="${esc(`${it.kw}, ${it.label}: request specifications`)}">${inner}</button>` : `<a class="lu-item" href="${esc(it.href)}" aria-label="${esc(`${it.kw}, ${it.label}: view specifications`)}">${inner}</a>`}</li>`;
   };
   return `<section class="page-hero lu-hero" id="top">
@@ -143,7 +143,6 @@ function card(it, dark) {
   const verify = it.status === 'VERIFY';
   return `<article class="card${it.contain ? ' card--contain' : ''}"${verify ? ' data-status="VERIFY"' : ''}>
       ${p.src ? `<figure class="card-img">${img(p)}</figure>` : icon(it.icon)}
-      ${it.eyebrow ? `<p class="card-k">${esc(it.eyebrow)}</p>` : ''}
       <h3>${esc(it.title)}</h3>
       ${it.text ? `<p>${esc(it.text)}</p>` : ''}
       ${it.meta ? `<dl class="card-meta">${it.meta.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
@@ -177,8 +176,7 @@ function rows(s) {
       return `
     <article class="seg" id="${esc(it.id)}">
       <div class="seg-copy">
-        <p class="seg-k"><span>${pad(i + 1)}</span> ${esc(it.eyebrow)}</p>
-        <h3>${esc(it.headline)}</h3>
+        <h3>${esc(it.eyebrow)}</h3>
         <p>${esc(it.text)}</p>
         <p class="seg-h">What we cover</p>
         <ul class="seg-cover">${it.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
@@ -219,7 +217,7 @@ function table(s) {
 
 const chips = s => section(s, `${head(s)}\n<ul class="chips chips--lg">${s.items.map(c => typeof c === 'string' ? `<li>${esc(c)}</li>` : `<li><a href="${esc(c.href)}">${esc(c.label)} <em>→</em></a></li>`).join('')}</ul>`);
 const flow = s => section(s, `${head(s)}\n<ol class="flow">${s.items.map((it, i) => `<li><span class="flow-n">${pad(i + 1)}</span>${icon(it.icon)}<h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('\n')}</ol>`);
-const callout = s => section({}, `<aside class="callout"><p class="callout-k">${esc(s.eyebrow)}</p><h3>${esc(s.title)}</h3><ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></aside>`, ' block--tight');
+const callout = s => section({}, `<aside class="callout"><h3>${esc(s.title)}</h3><ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></aside>`, ' block--tight');
 
 function subnav(links, cta) {
   return `<nav class="subnav" aria-label="On this page"><div class="wrap subnav-in">
@@ -241,7 +239,7 @@ function faq(s, preset = { type: 'GENERAL', label: 'Talk to an Expert' }) {
       </div>
     </div>
     <div class="faq-list">
-${s.items.map((q, i) => `        <details class="faq-item" name="faq"><summary><span class="faq-idx">${pad(i + 1)}</span><span class="faq-text">${esc(q.q)}</span><span class="faq-icon" aria-hidden="true"><i></i><i></i></span></summary><div class="faq-a"><p>${esc(q.a)}</p></div></details>`).join('\n')}
+${s.items.map((q, i) => `        <details class="faq-item" name="faq"><summary><span class="faq-text">${esc(q.q)}</span><span class="faq-icon" aria-hidden="true"><i></i><i></i></span></summary><div class="faq-a"><p>${esc(q.a)}</p></div></details>`).join('\n')}
     </div>
   </div>
 </section>`;
@@ -293,25 +291,24 @@ function productPage(p) {
 `<section class="page-hero pd-hero" id="top">
   <div class="wrap pd-hero-in">
     <div class="pd-copy">
-      <p class="pd-kicker hero-reveal"><span>${esc(p.type)}</span>Made in India</p>
       <h1 class="pd-title"><span class="pd-series">NEO Smart Series</span><span class="pd-kw">${lines(kwTxt)}</span></h1>
       <p class="pd-line hero-reveal">${esc(p.line)}</p>
       <p class="page-sub hero-reveal">${esc(p.tagline)}</p>
       <div class="cta-row hero-reveal">${btn(quote, { dark: true, large: true })}${btn({ label: 'See specifications', href: '#specs' }, { dark: true })}</div>
     </div>
-    <div class="pd-stage" aria-hidden="true"><span class="pd-ghost">${esc(p.stats[0][0].replace(/ /g, ''))}</span>${img({ src: p.image, alt: '' }, `fetchpriority="high" ${wh(p.image)}`)}</div>
+    <div class="pd-stage" aria-hidden="true">${img({ src: p.image, alt: '' }, `fetchpriority="high" ${wh(p.image)}`)}</div>
     <dl class="pd-stats hero-reveal">${p.stats.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>`,
     subnav(links, quote),
-    section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>Overview<span class="accent">${esc(p.summary)}</span></h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
+    section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>${esc(p.summary)}</h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
 <div class="anat">
   <figure class="anat-fig">${img({ src: p.image, alt: p.imageAlt }, `loading="lazy" decoding="async" ${wh(p.image)}`)}<ol class="anat-pins" aria-hidden="true">${ANATOMY.map((a, i) => `<li style="--x:${a.x}%;--y:${a.y}%">${i + 1}</li>`).join('')}</ol></figure>
   <ol class="anat-list">${ANATOMY.map((a, i) => `<li><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
 </div>`),
-    section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features<span class="accent">Built into every unit.</span></h2></div></div>
-<div class="feats">${p.features.map((f, i) => `<article class="feat${i === 0 ? ' is-mint' : ''}"><span class="feat-n">${pad(i + 1)}</span>${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
-    section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power &amp; output<span class="accent">${esc(p.line.split(' · ')[0])}.</span></h2>${m ? '<p class="head-note">Power comes from modules inside the cabinet and is shared between the two guns in module steps.</p>' : ''}</div>${btn(quote, { dark: true })}</div>
+    section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
+<div class="feats">${p.features.map((f, i) => `<article class="feat${i === 0 ? ' is-mint' : ''}">${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
+    section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2>${m ? '<p class="head-note">Power comes from modules inside the cabinet and is shared between the two guns in module steps.</p>' : ''}</div>${btn(quote, { dark: true })}</div>
 <dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
   ${c.image ? `<img class="mod-img" src="${esc(c.image)}" alt="" loading="lazy" ${wh(c.image)}>` : ''}
@@ -321,33 +318,33 @@ ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
 </article>`).join('\n')}</div>` : ''}`),
     section({ id: 'specs' }, `<div class="sheet">
   <aside class="sheet-side">
-    <h2>Specifications<span class="accent">The full sheet.</span></h2>
+    <h2>Specifications</h2>
     <p class="sheet-model">${esc(p.name)}<br>${esc(p.type)} · ${esc(p.line.split(' · ')[0])}</p>
-    <nav aria-label="Specification groups"><ol>${p.specs.map((g, i) => `<li><a href="#spec-${i + 1}"><span>${pad(i + 1)}</span>${esc(g.group)}</a></li>`).join('')}</ol></nav>
+    <nav aria-label="Specification groups"><ol>${p.specs.map((g, i) => `<li><a href="#spec-${i + 1}">${esc(g.group)}</a></li>`).join('')}</ol></nav>
     ${btn({ label: 'Request the datasheet', type: 'PRODUCT_QUOTE', product: p.name, ghost: true })}
   </aside>
   <div class="sheet-main">${p.specs.map((g, i) => `
-    <div class="spec-group" id="spec-${i + 1}"><h3><span>${pad(i + 1)}</span>${esc(g.group)}</h3><dl>${g.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v == null ? '<span class="verify">Confirmed per datasheet</span>' : ml(v)}</dd></div>`).join('')}</dl></div>`).join('')}
+    <div class="spec-group" id="spec-${i + 1}"><h3>${esc(g.group)}</h3><dl>${g.rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v == null ? '<span class="verify">Confirmed per datasheet</span>' : ml(v)}</dd></div>`).join('')}</dl></div>`).join('')}
     <p class="spec-note">Specifications may change. All values are nominal unless stated otherwise. De-rating applies above 55 °C ambient. *Peak efficiency is stated under nominal conditions; during a charging session, actual efficiency depends on the vehicle's charging profile.</p>
   </div>
 </div>`),
-    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection<span class="accent">Guarded at every fault.</span></h2><p class="head-note">${p.protections.length} protections on every unit, with double insulation between the two DC outputs.</p></div></div>
+    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection</h2><p class="head-note">${p.protections.length} protections on every unit, with double insulation between the two DC outputs.</p></div></div>
 <div class="prot">
-  <ul class="prot-list">${p.protections.map((x, i) => `<li><span>${pad(i + 1)}</span>${esc(x)}</li>`).join('')}</ul>
+  <ul class="prot-list">${p.protections.map((x, i) => `<li>${esc(x)}</li>`).join('')}</ul>
   <dl class="prot-facts">${[['Isolation', 'Isolation'], ['Emergency push button', 'Emergency Push Button'], ['Impact protection', 'Mechanical Impact Protection']].map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(specVal(p, n))}</dd></div>`).join('')}</dl>
 </div>`),
-    section({ id: 'use-cases', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Applications<span class="accent">Where it fits.</span></h2></div>${btn({ label: 'All solutions', href: '/solutions/' })}</div>
+    section({ id: 'use-cases', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Applications</h2></div>${btn({ label: 'All solutions', href: '/solutions/' })}</div>
 <ul class="apps">${p.useCases.map(u => {
   const seg = SEG_OF_ICON[u.icon], ph = seg ? pic('seg-' + seg, null, '') : {};
   const inner = `<figure class="app-img">${img({ src: ph.src, alt: '' })}</figure><div class="app-body">${icon(u.icon)}<h3>${esc(u.title)}</h3><p>${esc(u.text)}</p></div>`;
   return `<li>${seg ? `<a class="app" href="/solutions/#${seg}">${inner}<span class="app-go" aria-hidden="true">→</span></a>` : `<div class="app">${inner}</div>`}</li>`;
 }).join('\n')}</ul>`),
-    section({ id: 'range' }, `<div class="head-row"><div class="head-copy"><h2>The range<span class="accent">NEO Smart Series.</span></h2></div>${btn({ label: 'All chargers', href: '/chargers/' })}</div>
+    section({ id: 'range' }, `<div class="head-row"><div class="head-copy"><h2>The NEO Smart Series range</h2></div>${btn({ label: 'All chargers', href: '/chargers/' })}</div>
 <ul class="rng-list">${range.map(r => {
   const inner = `<span class="rng-img"><img src="${esc(r.image)}" alt="" loading="lazy" ${wh(r.image)}></span><span class="rng-kw">${esc(r.kw)}</span><span class="rng-name">${esc(r.name)}</span><span class="rng-tag">${r.cur ? 'You are viewing this model' : r.quote ? 'Specifications on request' : 'View specifications →'}</span>`;
   return `<li>${r.quote ? `<button type="button" class="rng" data-quote="PRODUCT_QUOTE" data-product="${esc(r.name)}">${inner}</button>` : `<a class="rng${r.cur ? ' is-current' : ''}" href="${r.href}"${r.cur ? ' aria-current="page"' : ''}>${inner}</a>`}</li>`;
 }).join('')}</ul>`),
-    faq({ eyebrow: 'FAQ', title: `About the ${p.name}.`, items: p.faq }, quote),
+    faq({ title: `Questions about the ${p.name}`, items: p.faq }, quote),
   ].join('\n');
 }
 

@@ -205,16 +205,28 @@ for (const s of sections) {
   s.el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => jumpTo(s, clamp(s.step + +b.dataset.go, 0, s.n - 1))));
 }
 
-// Charger tour: each chapter pans and zooms the NEO render to the part in focus (the ring marks it)
+// Charger tour: each chapter moves the 3D camera to the part in focus
+// shortcut: Plugzmart's Eclipz 240 model as a concept placeholder (not licensed, shows their ECLIPZ branding; owner asked for it back 29 Nov 2026); swap MODEL for Envizon's own NEO GLB as soon as it exists
+const MODEL = '/assets/3d/concept-eclipz-240.glb';
 const tour = sections.find(s => s.el.id === 'inside');
 if (tour) {
-  const stage = tour.el.querySelector('.tour-stage'), count = tour.el.querySelector('.tour-count b');
+  const stage = tour.el.querySelector('.tour-stage'), mv = stage.querySelector('model-viewer'), count = tour.el.querySelector('.tour-count b');
   tour.onStep = k => {
-    const [x, y, z] = tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.at.split(' ');
-    stage.style.cssText = `--x:${x}%;--y:${y}%;--s:${z}`;
+    const [orbit, target, fov] = tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.cam.split('|');
+    mv.setAttribute('camera-orbit', orbit); // attributes, so they apply before and after model-viewer upgrades
+    mv.setAttribute('camera-target', target);
+    mv.setAttribute('field-of-view', fov);
     count.textContent = String(k + 1).padStart(2, '0');
   };
   tour.onStep(Math.max(0, tour.step));
+  // the library and the 2 MB model load in idle time after the page, so the hero and its LCP image go first;
+  // a spinner holds the stage until the model lands, and a failure just leaves the stage empty (the card carries the content)
+  stage.classList.add('wait-3d');
+  const done = () => stage.classList.remove('wait-3d');
+  mv.addEventListener('load', () => { stage.classList.add('is-3d'); done(); });
+  mv.addEventListener('error', done);
+  const start = () => { mv.setAttribute('src', MODEL); import('https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js').catch(done); };
+  addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200), { once: true });
 }
 
 // Roving-focus tablists (feature tabs, charger picker): arrow keys move and select

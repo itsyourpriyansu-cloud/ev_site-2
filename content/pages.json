@@ -14,28 +14,30 @@
       ],
       "tagline": "Dual-output CCS2 fast charging that starts at 60 kW and grows to 120 kW in the field, for urban and commercial sites.",
       "summary": "Start at 60 kW, upgrade to 120 kW without replacing the charger.",
-      "image": "/assets/img/neo-60-120.webp",
-      "imageAlt": "Envizon EV NEO Smart Series 60/120 kW DC fast charger: floor-standing cabinet with a 10.1-inch touch screen and two CCS2 guns",
       "features": [
         {
           "icon": "bolt",
           "title": "60 kW now, 120 kW later",
-          "text": "Ships with two 30 kW power modules. Add two more on site to reach 120 kW, with no new charger or footprint."
+          "text": "Ships with two 30 kW power modules. Add two more on site to reach 120 kW, with no new charger or footprint.",
+          "image": "/assets/img/tech/detail-power.webp"
         },
         {
           "icon": "flow",
           "title": "Dynamic load switching",
-          "text": "Power is shared between the two guns module by module, so both bays stay productive."
+          "text": "Power is shared between the two guns module by module, so both bays stay productive.",
+          "image": "/assets/img/tech/detail-guns.webp"
         },
         {
           "icon": "protocol",
           "title": "OCPP 1.6J, 2.x-ready",
-          "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x."
+          "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x.",
+          "image": "/assets/img/tech/detail-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit."
+          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "image": "/assets/img/tech/detail-enclosure.webp"
         }
       ],
       "useCases": [
@@ -268,15 +270,13 @@
             "label": "Base configuration",
             "kw": 60,
             "on": 2,
-            "each": 30,
-            "image": "/assets/img/neo-60.webp"
+            "each": 30
           },
           {
             "label": "Full configuration",
             "kw": 120,
             "on": 4,
-            "each": 30,
-            "image": "/assets/img/neo-60-120.webp"
+            "each": 30
           }
         ]
       }
@@ -294,28 +294,30 @@
       ],
       "tagline": "Dual-output CCS2 charging at 180 or 240 kW, with per-module load switching for fleet depots and highway sites.",
       "summary": "Six-module DC charging for fleets, highways and busy public hubs.",
-      "image": "/assets/img/neo-180-240.webp",
-      "imageAlt": "Envizon EV NEO Smart Series 180/240 kW DC fast charger: floor-standing cabinet with a 10.1-inch touch screen and two CCS2 guns",
       "features": [
         {
           "icon": "bolt",
           "title": "180 or 240 kW",
-          "text": "Six power modules: 30 kW each for 180 kW, or 40 kW each for 240 kW, with up to 375 A per gun."
+          "text": "Six power modules: 30 kW each for 180 kW, or 40 kW each for 240 kW, with up to 375 A per gun.",
+          "image": "/assets/img/tech/detail-power.webp"
         },
         {
           "icon": "flow",
           "title": "Dynamic load switching",
-          "text": "Power is shared between the two guns module by module, so both bays stay productive."
+          "text": "Power is shared between the two guns module by module, so both bays stay productive.",
+          "image": "/assets/img/tech/detail-guns.webp"
         },
         {
           "icon": "key",
           "title": "Tap, scan or plug in",
-          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in."
+          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
+          "image": "/assets/img/tech/detail-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit."
+          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "image": "/assets/img/tech/detail-enclosure.webp"
         }
       ],
       "useCases": [
@@ -572,28 +574,30 @@
       ],
       "tagline": "Ultra-high-power dual-output CCS2 charging at 360 kW, with 375 A per gun and boost up to 500 A, for larger charging hubs.",
       "summary": "The flagship: 360 kW and 500 A boost for high-capacity hubs and corridors.",
-      "image": "/assets/img/neo-360.webp",
-      "imageAlt": "Envizon EV NEO Smart Series 360 kW DC fast charger: floor-standing cabinet with a 10.1-inch touch screen and two CCS2 guns",
       "features": [
         {
           "icon": "bolt",
           "title": "360 kW, 500 A boost",
-          "text": "375 A rated per gun, boosting up to 500 A for vehicles that can take it, so stops stay short."
+          "text": "375 A rated per gun, boosting up to 500 A for vehicles that can take it, so stops stay short.",
+          "image": "/assets/img/tech/detail-power.webp"
         },
         {
           "icon": "protocol",
           "title": "OCPP 1.6J, 2.x-ready",
-          "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x."
+          "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x.",
+          "image": "/assets/img/tech/detail-guns.webp"
         },
         {
           "icon": "key",
           "title": "Tap, scan or plug in",
-          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in."
+          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
+          "image": "/assets/img/tech/detail-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit."
+          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "image": "/assets/img/tech/detail-enclosure.webp"
         }
       ],
       "useCases": [
@@ -832,7 +836,7 @@
       "rows": [
         [
           "Hardware portfolio",
-          "NEO Smart Series DC fast chargers, 30–360 kW, CCS2 dual-output"
+          "NEO Smart Series DC fast chargers, 60–360 kW, CCS2 dual-output"
         ],
         [
           "User access",
@@ -895,7 +899,7 @@
     "ecosystem": {
       "type": "cards",
       "id": "ecosystem",
-      "tone": "soft",
+      "tone": "dark",
       "cols": 4,
       "title": "An integrated network. One connected EV ecosystem.",
       "intro": "Envizon EV is the central business and technology integrator, bringing together technology, marketing, distribution and software.",
@@ -920,7 +924,8 @@
           "title": "Customers & deployments",
           "text": "Businesses, fleets, charging operators and infrastructure developers."
         }
-      ]
+      ],
+      "layout": "chain"
     },
     "connected": {
       "type": "chips",
@@ -939,8 +944,8 @@
     {
       "route": "chargers",
       "status": "PROPOSED",
-      "title": "DC Fast Chargers, 30–360 kW | NEO Smart Series | Envizon EV",
-      "description": "The Envizon NEO Smart Series: Made-in-India CCS2 DC fast chargers from 30 to 360 kW, with OCPP 1.6J, IP55 enclosures, installation and 24/7 support.",
+      "title": "DC Fast Chargers, 60–360 kW | NEO Smart Series | Envizon EV",
+      "description": "The Envizon NEO Smart Series: Made-in-India CCS2 DC fast chargers from 60 to 360 kW, with OCPP 1.6J, IP55 enclosures, installation and 24/7 support.",
       "sections": [
         {
           "type": "hero",
@@ -971,13 +976,11 @@
                 {
                   "kw": "60 kW",
                   "label": "Urban charging",
-                  "image": "/assets/img/neo-60.webp",
                   "href": "/chargers/neo-60-120/"
                 },
                 {
                   "kw": "120 kW",
                   "label": "Commercial sites",
-                  "image": "/assets/img/neo-60-120.webp",
                   "href": "/chargers/neo-60-120/"
                 }
               ]
@@ -989,7 +992,6 @@
                 {
                   "kw": "240 kW",
                   "label": "Fleet and highway",
-                  "image": "/assets/img/neo-180-240.webp",
                   "href": "/chargers/neo-180-240/"
                 }
               ]
@@ -1001,13 +1003,11 @@
                 {
                   "kw": "360 kW",
                   "label": "Larger charging hubs",
-                  "image": "/assets/img/neo-360.webp",
                   "href": "/chargers/neo-360/"
                 },
                 {
                   "kw": "480 kW",
                   "label": "High-capacity sites",
-                  "image": "/assets/img/neo-480.webp",
                   "quote": "NEO Smart Series 480 kW"
                 }
               ]
@@ -1515,7 +1515,8 @@
               "text": "Continuous monitoring, technical assistance and ongoing maintenance."
             }
           ],
-          "note": "Every quote states its inclusions and exclusions: utility upgrades, transformer, civil work, permits, network connectivity, payment/CMS, taxes and warranty."
+          "note": "Every quote states its inclusions and exclusions: utility upgrades, transformer, civil work, permits, network connectivity, payment/CMS, taxes and warranty.",
+          "layout": "pillars"
         },
         {
           "type": "cards",
@@ -1544,12 +1545,13 @@
               "title": "Site connectivity",
               "text": "Charger status, energy and fault monitoring, remote session commands and device management."
             }
-          ]
+          ],
+          "layout": "index",
+          "tone": "dark"
         },
         {
           "type": "cards",
           "id": "support",
-          "tone": "soft",
           "cols": 4,
           "title": "More than hardware. Support for the whole lifecycle.",
           "intro": "Charging infrastructure is a long-term investment. Its value depends on dependable service as much as on the equipment.",
@@ -1574,7 +1576,8 @@
               "title": "24/7 support",
               "text": "Round-the-clock availability for operational assistance and service requests."
             }
-          ]
+          ],
+          "layout": "index"
         },
         {
           "type": "faq",
@@ -1708,10 +1711,6 @@
           "slot": "par-opportunity"
         },
         {
-          "type": "ref",
-          "ref": "ecosystem"
-        },
-        {
           "type": "cards",
           "id": "value",
           "tone": "soft",
@@ -1733,7 +1732,8 @@
               "title": "Several revenue lines",
               "text": "Hardware margin, project delivery, annual maintenance and agreed operating income."
             }
-          ]
+          ],
+          "layout": "pillars"
         },
         {
           "type": "cards",
@@ -1830,11 +1830,7 @@
             }
           ],
           "layout": "split",
-          "intro": "The NEO Smart Series, 30 to 360 kW, backed by our software, installation and 24/7 support."
-        },
-        {
-          "type": "ref",
-          "ref": "stages"
+          "intro": "The NEO Smart Series, 60 to 360 kW, backed by our software, installation and 24/7 support."
         },
         {
           "type": "cards",
@@ -1885,7 +1881,8 @@
               "title": "Envizon EV contributes",
               "text": "Charger selection, project delivery, agreed software and operations, maintenance coordination and reporting, only as contracted."
             }
-          ]
+          ],
+          "layout": "statement"
         },
         {
           "type": "flow",
@@ -2103,17 +2100,17 @@
             {
               "icon": "bolt",
               "title": "DC charging hardware",
-              "text": "Compact DC fast chargers to ultra-high-power systems."
+              "text": "DC fast chargers from 60 to 360 kW, with 480 kW for high-capacity sites, for every vehicle segment and charging need."
             },
             {
               "icon": "package",
               "title": "Made in India",
-              "text": "Indian manufacturing and technology partnerships."
+              "text": "A strong domestic manufacturing base, with technology and manufacturing collaborations."
             },
             {
               "icon": "protocol",
               "title": "Proprietary software",
-              "text": "Our own charging management platform."
+              "text": "Our own platform for monitoring, operations, customer support and payments."
             },
             {
               "icon": "card",
@@ -2123,7 +2120,7 @@
             {
               "icon": "pulse",
               "title": "Remote monitoring",
-              "text": "Charger monitoring and management from anywhere."
+              "text": "OCPP communication, live charger status and management from anywhere, with RFID, QR and app access."
             },
             {
               "icon": "flow",
@@ -2133,19 +2130,19 @@
             {
               "icon": "tools",
               "title": "Installation & support",
-              "text": "Installation, commissioning and technical support."
+              "text": "Installation, commissioning, preventive maintenance, troubleshooting and technical support."
             },
             {
               "icon": "trend",
               "title": "Scalable networks",
-              "text": "Charging network deployment at any scale."
+              "text": "From single commercial installations to fleet depots, public hubs and high-power networks."
             }
-          ]
+          ],
+          "layout": "index"
         },
         {
           "type": "cards",
           "id": "purpose",
-          "tone": "soft",
           "cols": 2,
           "title": "Shaping the EV charging landscape.",
           "intro": "Electric mobility is reshaping transport, energy and infrastructure. We are building the technology and infrastructure to support it, from individual charging points to high-power networks.",
@@ -2158,45 +2155,8 @@
               "title": "Our mission",
               "text": "To deliver high-performance EV charging solutions built on safety, technological innovation and dependable customer support."
             }
-          ]
-        },
-        {
-          "type": "cards",
-          "id": "why",
-          "cols": 3,
-          "title": "Intelligent technology. Dependable performance.",
-          "items": [
-            {
-              "icon": "bolt",
-              "title": "High-power DC charging",
-              "text": "A DC portfolio from 30 to 360 kW for diverse vehicle segments and charging needs."
-            },
-            {
-              "icon": "protocol",
-              "title": "Intelligent technology",
-              "text": "Proprietary software for monitoring, operations, customer support and payments."
-            },
-            {
-              "icon": "package",
-              "title": "Made in India",
-              "text": "A strong domestic manufacturing base, with technology and manufacturing collaborations."
-            },
-            {
-              "icon": "key",
-              "title": "Smart connectivity",
-              "text": "OCPP communication, RFID and QR authentication, app access and multiple network options."
-            },
-            {
-              "icon": "trend",
-              "title": "Scalable infrastructure",
-              "text": "From single commercial installations to fleet depots, public hubs and high-power networks."
-            },
-            {
-              "icon": "support",
-              "title": "Lifecycle support",
-              "text": "Installation, commissioning, preventive maintenance, troubleshooting and technical support."
-            }
-          ]
+          ],
+          "layout": "statement"
         },
         {
           "type": "ref",
@@ -2334,7 +2294,8 @@
                 }
               ]
             }
-          ]
+          ],
+          "layout": "index"
         },
         {
           "type": "flow",

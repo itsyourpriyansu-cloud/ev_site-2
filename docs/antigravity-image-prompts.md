@@ -16,7 +16,7 @@
 - Below the screen: an RFID tap symbol and a small QR square, then a red emergency-stop button with a yellow ring.
 - **Two CCS2 guns holstered side by side on the front face**, each holster with a short green status light above it. The thick black cables loop down and out to the left and right. Never show loose or extra cables.
 - Two green diagonal stripes with thin circuit-trace lines across the lower front.
-- **Reference:** attach `assets/img/neo-60-120.webp` (cut out of the brochure page 6 lineup). It is the real product; match it.
+- **Reference:** attach `docs/reference/neo-60-120.webp` (cut out of the brochure page 6 lineup). It is the real product; match it.
 
 **Never show:** wall-mounted chargers, wall boxes, Type 2 or home sockets, coiled home cables, or chrome or futuristic chargers.
 

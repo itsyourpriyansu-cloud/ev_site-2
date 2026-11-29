@@ -42,8 +42,6 @@ function pic(slot, image, alt) {
   return { src: image || s?.fallback, alt: image ? alt : (s?.alt ?? alt) };
 }
 // intrinsic size of a local webp (VP8X header, i.e. our alpha cut-outs) for width/height attributes; '' if unknown
-const wh = src => { try { const b = readFileSync(new URL('.' + src, root)); return b.toString('latin1', 12, 16) === 'VP8X' ? `width="${1 + b.readUIntLE(24, 3)}" height="${1 + b.readUIntLE(27, 3)}"` : ''; } catch { return ''; } };
-console.assert(/^width="\d{2,4}" height="\d{2,4}"$/.test(wh('/assets/img/neo-360.webp')) && wh('/nope.webp') === '', 'wh');
 const img = (p, extra = '') => p.src ? `<img src="${esc(p.src)}" alt="${esc(p.alt)}" ${extra || 'loading="lazy" decoding="async"'}>` : '';
 
 // one CTA object -> button or link. type = opens the quote dialog; href = navigates
@@ -63,6 +61,11 @@ const section = (s, inner, extra = '') => {
   const tone = s.tone === 'dark' ? ' dark' : s.tone === 'soft' ? ' soft' : '';
   return `<section class="block${tone}${extra}"${s.id ? ` id="${esc(s.id)}"` : ''}>\n  <div class="wrap">\n${inner}\n  </div>\n</section>`;
 };
+// image-free product visual (owner removed the brochure cut-outs): a bar whose height is the model's top kW against the range's top
+const KW_TOP = 480;
+const topKw = t => Math.max(...String(t).match(/\d+/g).map(Number));
+const kwBar = t => `<span class="kwbar" aria-hidden="true" style="--h:${(topKw(t) / KW_TOP).toFixed(3)}"></span>`;
+console.assert(topKw('60 / 120') === 120 && topKw('480 kW') === 480, 'topKw');
 const lines = t => esc(t).split(/(?<=[.,]) +/).map(l => `<span class="ln"><span>${l}</span></span>`).join('');
 
 // product numbers come from data: "7.4 kW","22 kW" -> 7.4–22
@@ -72,13 +75,10 @@ const specVal = (p, ...names) => p.specs.flatMap(g => g.rows).find(([k, v]) => n
 console.assert(kw({ power: ['7.4 kW', '11 kW', '22 kW'] }) === '7.4–22' && kw({ power: ['3.3 kW'] }) === '3.3' && kw({ power: ['7.4 kW', '22 kW', '1–2 guns'] }) === '7.4–22', 'kw');
 
 // ---------- section renderers ----------
-// brochure "Product portfolio": the real NEO renders side by side at their true relative heights, grouped by site type
+// brochure "Product portfolio": the five NEO models as power bars at their true relative kW, grouped by site type
 function lineupHero(s) {
-  const items = s.lineup.flatMap(g => g.items);
-  const tallest = Math.max(...items.map(i => +(wh(i.image).match(/height="(\d+)"/)?.[1] || 1)));
   const item = it => {
-    const h = +(wh(it.image).match(/height="(\d+)"/)?.[1] || tallest);
-    const inner = `<img src="${esc(it.image)}" alt="" ${wh(it.image)} style="--h:${(h / tallest).toFixed(3)}"><b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
+    const inner = `${kwBar(it.kw)}<b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
     return `<li>${it.quote ? `<button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="${esc(it.quote)}" aria-label="${esc(`${it.kw}, ${it.label}: request specifications`)}">${inner}</button>` : `<a class="lu-item" href="${esc(it.href)}" aria-label="${esc(`${it.kw}, ${it.label}: view specifications`)}">${inner}</a>`}</li>`;
   };
   return `<section class="page-hero lu-hero" id="top">
@@ -127,7 +127,6 @@ function hero(s, page, trail) {
 function productCard(p, dark) {
   const specs = [`2 × ${specVal(p, 'Connector Type')}`, `${perGun(p)} per gun`, `${specVal(p, 'IP Rating')} · OCPP 1.6J`];
   return `<article class="pcard">
-      <a class="pcard-img" href="/chargers/${p.slug}/" tabindex="-1" aria-hidden="true">${img({ src: p.image, alt: '' }, `loading="lazy" decoding="async" ${wh(p.image)}`)}</a>
       <div class="pcard-info">
         <p class="pick-kw">${esc(p.stats[0][0].replace(/ /g, ''))}<small>kW ${p.kind}</small></p>
         <h3><a href="/chargers/${p.slug}/">${esc(p.name)}</a></h3>
@@ -151,12 +150,17 @@ function card(it, dark) {
     </article>`;
 }
 
+// card grids are the fallback; each layout fits a content shape: index = capability lists, pillars = 3–4 equal ideas,
+// statement = two big statements side by side, chain = a value chain read left to right
+const LAYOUTS = ['split', 'index', 'pillars', 'statement', 'chain'];
 function cards(s) {
   const dark = s.tone === 'dark', items = live(s.items);
   const body = items.every(i => i.product)
     ? `<div class="pcards">${items.map(i => productCard(bySlug[i.product], dark)).join('\n')}</div>`
-    : `<div class="cards${s.layout === 'split' ? ' cards--split' : ''}" style="--cols:${s.cols || Math.min(items.length, 3)}">${items.map(i => card(i, dark)).join('\n')}</div>`;
-  return section(s, `${head(s, null, dark)}\n${body}${s.note ? `\n<p class="cards-note">${esc(s.note)}</p>` : ''}`);
+    : `<div class="cards${LAYOUTS.includes(s.layout) ? ` cards--${s.layout}` : ''}" style="--cols:${s.cols || Math.min(items.length, 3)}">${items.map(i => card(i, dark)).join('\n')}</div>`;
+  const inner = `${head(s, null, dark)}\n${body}${s.note ? `\n<p class="cards-note">${esc(s.note)}</p>` : ''}`;
+  // index: heading column on the left, ruled list on the right
+  return section(s, s.layout === 'index' ? `<div class="idx">${inner}</div>` : inner);
 }
 
 function segFlow(d) {
@@ -196,7 +200,7 @@ function rows(s) {
   }
   const media = pic(s.slot, s.image, s.imageAlt);
   return section(s, `${head(s, null, dark)}
-<div class="rows${media.src ? ' rows--media' : ''}">
+<div class="rows${media.src ? ' rows--media' : ''}${items.every(i => i.num) ? ' rows--stats' : ''}">
   ${media.src ? `<figure class="rows-img">${img(media)}</figure>` : ''}
   <ol class="rows-list">${items.map((it, i) => `<li class="row"><span class="row-n">${esc(it.num || pad(i + 1))}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('\n')}</ol>
   ${s.bullets ? `<ul class="rows-bullets">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
@@ -215,8 +219,8 @@ function table(s) {
 </div>`);
 }
 
-const chips = s => section(s, `${head(s)}\n<ul class="chips chips--lg">${s.items.map(c => typeof c === 'string' ? `<li>${esc(c)}</li>` : `<li><a href="${esc(c.href)}">${esc(c.label)} <em>→</em></a></li>`).join('')}</ul>`);
-const flow = s => section(s, `${head(s)}\n<ol class="flow">${s.items.map((it, i) => `<li><span class="flow-n">${pad(i + 1)}</span>${icon(it.icon)}<h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('\n')}</ol>`);
+const chips = s => section(s, `${head(s)}\n<ul class="chips chips--lg">${s.items.map(c => typeof c === 'string' ? `<li>${esc(c)}</li>` : `<li><a href="${esc(c.href)}">${esc(c.label)} <em>→</em></a></li>`).join('')}</ul>`, ' block--chips');
+const flow = s => section(s, `${head(s)}\n<ol class="flow">${s.items.map((it, i) => `<li><span class="flow-n">${i + 1}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('\n')}</ol>`);
 const callout = s => section({}, `<aside class="callout"><h3>${esc(s.title)}</h3><ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul></aside>`, ' block--tight');
 
 function subnav(links, cta) {
@@ -265,7 +269,7 @@ function render(s, page, trail) {
 }
 
 // ---------- product page ----------
-// Anatomy pins sit on the brochure render; the three NEO cabinets share proportions, so one set of points fits all
+// Front-panel anatomy pins on the model's X-ray (made by editing the brochure render, same framing); the three cabinets share proportions, so one set of points fits all
 const perGun = p => specVal(p, 'Output Current per Gun').replace(/ Boost up to (.*)/i, ' (boost up to $1)');
 const ANATOMY = [
   { x: 45, y: 27, title: '10.1-inch touch display', text: () => 'LCD touch panel showing both guns side by side. The touchscreen is rated IK08.' },
@@ -275,6 +279,7 @@ const ANATOMY = [
   { x: 6, y: 72, title: '5.5 m charging cables', text: () => 'Usable cable length on each gun, so one cabinet serves two bays.' },
   { x: 84, y: 22, title: 'Outdoor enclosure', text: () => 'GI 120 GSM body with a fire-resistant polyester coat. IP55, IK10, rated −30 °C to +55 °C.' },
 ];
+const xray = p => `/assets/img/tech/${p.slug}-xray.webp`;
 const ml = v => esc(v).replace(/\n/g, '<br>');
 const LINEUP = P.pages.find(p => p.route === 'chargers')?.sections.find(s => s.lineup)?.lineup.flatMap(g => g.items) || [];
 
@@ -283,9 +288,9 @@ function productPage(p) {
   const kwTxt = `${p.stats[0][0]} kW`;
   const cur = specVal(p, 'Output Current per Gun'), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
   const figs = [[p.stats[0][0], 'kW max output'], ['150–1000', 'V DC output voltage'], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun'], [kva, 'kVA max input']];
-  const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
+  const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Build', '#build'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
   const m = p.modules;
-  const range = [...products.map(o => ({ href: `/chargers/${o.slug}/`, image: o.image, kw: `${o.stats[0][0]} kW`, name: o.name, cur: o === p })), ...LINEUP.filter(i => i.quote).map(i => ({ image: i.image, kw: i.kw, name: i.quote, quote: true }))];
+  const range = [...products.map(o => ({ href: `/chargers/${o.slug}/`, kw: `${o.stats[0][0]} kW`, name: o.name, cur: o === p })), ...LINEUP.filter(i => i.quote).map(i => ({ kw: i.kw, name: i.quote, quote: true }))];
   footCta = { title: `Get a quote for the ${p.name}.`, primary: quote };
   return [
 `<section class="page-hero pd-hero" id="top">
@@ -296,26 +301,27 @@ function productPage(p) {
       <p class="page-sub hero-reveal">${esc(p.tagline)}</p>
       <div class="cta-row hero-reveal">${btn(quote, { dark: true, large: true })}${btn({ label: 'See specifications', href: '#specs' }, { dark: true })}</div>
     </div>
-    <div class="pd-stage" aria-hidden="true">${img({ src: p.image, alt: '' }, `fetchpriority="high" ${wh(p.image)}`)}</div>
     <dl class="pd-stats hero-reveal">${p.stats.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   </div>
 </section>`,
     subnav(links, quote),
     section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>${esc(p.summary)}</h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
 <div class="anat">
-  <figure class="anat-fig">${img({ src: p.image, alt: p.imageAlt }, `loading="lazy" decoding="async" ${wh(p.image)}`)}<ol class="anat-pins" aria-hidden="true">${ANATOMY.map((a, i) => `<li style="--x:${a.x}%;--y:${a.y}%">${i + 1}</li>`).join('')}</ol></figure>
+  <figure class="anat-fig"><img src="${xray(p)}" alt="${esc(`${p.name} with the front shell shown as see-through glass, revealing the power modules, controller, DC output and AC input (illustrative render)`)}" loading="lazy" decoding="async" width="1020" height="2000"><ol class="anat-pins" aria-hidden="true">${ANATOMY.map((a, i) => `<li style="--x:${a.x}%;--y:${a.y}%">${i + 1}</li>`).join('')}</ol></figure>
   <ol class="anat-list">${ANATOMY.map((a, i) => `<li><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
 </div>`),
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
-<div class="feats">${p.features.map((f, i) => `<article class="feat${i === 0 ? ' is-mint' : ''}">${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
+<div class="feats">${p.features.map(f => `<article class="feat">${f.image ? `<figure class="feat-img"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" width="1200" height="1200"></figure>` : ''}${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
     section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2>${m ? '<p class="head-note">Power comes from modules inside the cabinet and is shared between the two guns in module steps.</p>' : ''}</div>${btn(quote, { dark: true })}</div>
 <dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
-  ${c.image ? `<img class="mod-img" src="${esc(c.image)}" alt="" loading="lazy" ${wh(c.image)}>` : ''}
+  <img class="mod-img" src="/assets/img/tech/power-module.webp" alt="" loading="lazy" width="1200" height="900">
   <div class="mod-body"><p class="mod-k">${esc(c.label)}</p><p class="mod-kw">${c.kw}<small>kW</small></p>
   <ol class="mod-rack" aria-label="${c.on} of ${m.slots} module slots filled, ${c.each} kW each">${Array.from({ length: m.slots }, (_, i) => i < c.on ? `<li class="is-on">${c.each} kW</li>` : '<li>Open slot</li>').join('')}</ol>
   <p class="mod-sum">${c.on} × ${c.each} kW modules${c.on < m.slots ? ' · add modules on site to upgrade' : ''}</p></div>
 </article>`).join('\n')}</div>` : ''}`),
+    section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">Every layer of one IP55 cabinet: a ${specVal(p, 'Sheet Metal Thickness').match(/Base frame: ([\d.]+ mm)/)[1]} galvanised base frame, the power and control assembly, and outer panels with a fire-resistant polyester coat.</p></div></div>
+<figure class="build-fig"><picture><source media="(max-width: 640px)" srcset="/assets/img/tech/neo-exploded-phone.webp" width="1200" height="1800"><img src="/assets/img/tech/neo-exploded.webp" alt="Exploded view of a NEO Smart Series cabinet: rear door, steel frame, internal sheet, power and control assembly, green side panel, cream front enclosure, touchscreen, bezel, glass cover, emergency stop, two CCS2 guns and the plinth (illustrative render)" loading="lazy" decoding="async" width="2400" height="1500"></picture></figure>`),
     section({ id: 'specs' }, `<div class="sheet">
   <aside class="sheet-side">
     <h2>Specifications</h2>
@@ -341,7 +347,7 @@ ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
 }).join('\n')}</ul>`),
     section({ id: 'range' }, `<div class="head-row"><div class="head-copy"><h2>The NEO Smart Series range</h2></div>${btn({ label: 'All chargers', href: '/chargers/' })}</div>
 <ul class="rng-list">${range.map(r => {
-  const inner = `<span class="rng-img"><img src="${esc(r.image)}" alt="" loading="lazy" ${wh(r.image)}></span><span class="rng-kw">${esc(r.kw)}</span><span class="rng-name">${esc(r.name)}</span><span class="rng-tag">${r.cur ? 'You are viewing this model' : r.quote ? 'Specifications on request' : 'View specifications →'}</span>`;
+  const inner = `<span class="rng-viz">${kwBar(r.kw)}</span><span class="rng-kw">${esc(r.kw)}</span><span class="rng-name">${esc(r.name)}</span><span class="rng-tag">${r.cur ? 'You are viewing this model' : r.quote ? 'Specifications on request' : 'View specifications →'}</span>`;
   return `<li>${r.quote ? `<button type="button" class="rng" data-quote="PRODUCT_QUOTE" data-product="${esc(r.name)}">${inner}</button>` : `<a class="rng${r.cur ? ' is-current' : ''}" href="${r.href}"${r.cur ? ' aria-current="page"' : ''}>${inner}</a>`}</li>`;
 }).join('')}</ul>`),
     faq({ title: `Questions about the ${p.name}`, items: p.faq }, quote),
@@ -393,14 +399,14 @@ for (const pg of P.pages.filter(p => p.status !== 'BLOCKED')) {
   const trail = [[NAMES[pg.route] || pg.title]];
   const main = live(pg.sections).map(s => render(s, pg, trail)).join('\n');
   const h = pg.sections.find(s => s.type === 'hero');
-  const heroImg = pg.status === 'PAGE_PENDING' ? null : h?.lineup ? h.lineup[0].items[0].image : pic('hero-' + pg.route, h?.image, '').src;
+  const heroImg = pg.status === 'PAGE_PENDING' || h?.lineup ? null : pic('hero-' + pg.route, h?.image, '').src;
   written.push(page({ route: pg.route, title: pg.title, description: pg.description, main, heroImg, trail: [[NAMES[pg.route] || pg.title, `/${pg.route}/`]], navRoute: [pg.route] }));
 }
 for (const p of products) {
   usedIcons = new Set(); footCta = null;
   const main = productPage(p);
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, ...(p.model ? { model: p.model } : {}), description: p.tagline, image: abs(p.image), brand: { '@type': 'Brand', name: 'Envizon EV' } }];
-  written.push(page({ route: `chargers/${p.slug}`, title: `${p.name} ${p.type} | Envizon EV`, description: p.tagline, main, heroImg: p.image, trail: [['Chargers', '/chargers/'], [p.name, `/chargers/${p.slug}/`]], navRoute: ['chargers', `chargers/${p.slug}`], ld }));
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, ...(p.model ? { model: p.model } : {}), description: p.tagline, brand: { '@type': 'Brand', name: 'Envizon EV' } }];
+  written.push(page({ route: `chargers/${p.slug}`, title: `${p.name} ${p.type} | Envizon EV`, description: p.tagline, main, heroImg: null, trail: [['Chargers', '/chargers/'], [p.name, `/chargers/${p.slug}/`]], navRoute: ['chargers', `chargers/${p.slug}`], ld }));
 }
 usedIcons = new Set(); footCta = null;
 written.push(page({ route: '', title: 'Page not found | Envizon EV Solutions', description: 'This page does not exist. Find EV chargers, charging solutions and partner details from Envizon EV Solutions.', main: hero({ eyebrow: '404', title: "This page isn't here.", sub: 'The link may be old, or the page has moved. These will get you back on track.', ctas: [{ label: 'Get a Quote', type: 'GENERAL' }, { label: 'Home', href: '/' }, { label: 'Chargers', href: '/chargers/' }, { label: 'Solutions', href: '/solutions/' }, { label: 'Contact', href: '/contact/' }] }, { route: '404', status: 'PAGE_PENDING' }, [['Page not found']]) }));

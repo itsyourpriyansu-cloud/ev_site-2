@@ -173,7 +173,7 @@ The X-ray internals in CH-1 and CH-3 are **illustrative**: they were drawn from 
 
 | Area | Status | Notes |
 |---|---|---|
-| Charger picker | 🔧 | CH-3 X-rays are live. 🟠 It writes "60–120"; every other page writes "60/120". Pick one |
+| Charger picker | 🔧 | Rebuilt as three site-type tabs, each showing a pair of product cut-outs (60/120, 180/240, 360/480) per `docs/homepage-chargers-images.md`. Notation is now "60/120", matching the other pages. The 480 kW unit has a "Request specs" quote button |
 | "Why" block, DC tile | 🧪 | "30 kW to 360 kW" (§3, point 6) |
 | 3D tour "Inside every NEO charger" | 🔴 | Competitor model (§1) |
 | CCS2 brands strip | 🔴 | Third-party logos (§1) |

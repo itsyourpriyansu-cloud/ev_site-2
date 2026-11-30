@@ -387,6 +387,19 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 /* the model's X-ray; the panel takes the image's own background so the render has no visible edge */
 .pick-img { position: relative; min-height: 460px; overflow: hidden; background: rgb(14 28 23); }
 .pick-img img { position: absolute; inset: 28px 0 0; width: 100%; height: calc(100% - 28px); object-fit: contain; object-position: 50% 100%; }
+/* two cut-outs on one floor: same height, shared baseline, glow + shadows drawn here so the images stay clean */
+.pick-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; align-content: center; gap: clamp(12px, 3vw, 48px);
+  padding: 40px clamp(20px, 4vw, 64px) 28px; background: radial-gradient(55% 14% at 50% 80%, rgb(22 177 76 / .22), transparent 72%), rgb(14 28 23); }
+.pick-unit { display: grid; justify-items: center; gap: 16px; margin: 0; }
+.pick-pair img { position: static; width: 100%; height: clamp(300px, 34vw, 440px); object-fit: contain; object-position: 50% 100%;
+  filter: drop-shadow(0 22px 14px rgb(0 0 0 / .45)); }
+.pick-unit figcaption { display: grid; justify-items: center; gap: 2px; text-align: center; }
+.pick-unit b { font: 300 clamp(22px, 2vw, 28px)/1 var(--font-head); letter-spacing: -.02em; color: var(--color-lime); }
+.pick-unit span { font-size: 13px; color: var(--mint-muted); }
+.pick-req { margin-top: 4px; padding: 0; border: 0; background: none; font: 500 12px/1.3 var(--font-inter); color: var(--color-lime); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pick-req:hover { color: #fff; }
+.pick.is-active .pick-unit:nth-child(2) img { animation-delay: .08s; }
+@media (max-width: 639px) { .pick-img.pick-pair { min-height: 340px; padding: 28px 16px 20px; } .pick-pair img { height: clamp(220px, 62vw, 300px); } }
 .pick-info { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 3.5vw, 52px); border-left: 1px solid var(--dk-line); background: rgb(14 28 24 / .6); }
 .pick-kw { font: 100 clamp(48px, 5vw, 72px)/1 var(--font-head); letter-spacing: -.04em; color: #fff; }
 .pick-kw small { margin-left: 8px; font: 500 14px var(--font-inter); letter-spacing: 0; color: var(--color-sun); }

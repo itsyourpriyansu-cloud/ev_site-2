@@ -1,6 +1,6 @@
 # Homepage charger section (`#chargers`): new product images and layout
 
-**Scope:** the homepage "The NEO Smart Series" picker (`index.html` → `section#chargers`). The 3D tour (`#inside`) is not part of this. **Status:** design proposal. Nothing is wired yet.
+**Scope:** the homepage "The NEO Smart Series" picker (`index.html` → `section#chargers`). The 3D tour (`#inside`) is not part of this. **Status:** live (2026-11-30). The final renders show one cabinet (the NEO shield-bezel look) at all six ratings, which settles §0. They are wired as `assets/img/products/neo-{60,120,180,240,360,480}.webp` (1000×1600, transparent, shared baseline). §0 and §1 below describe the earlier draft renders and are kept for the record.
 
 **Source images (2026-11-30):** six product renders, one per power rating: 60, 120, 180, 240, 360 and 480 kW.
 

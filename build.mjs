@@ -81,17 +81,22 @@ function lineupHero(s) {
     const inner = `${kwBar(it.kw)}<b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
     return `<li>${it.quote ? `<button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="${esc(it.quote)}" aria-label="${esc(`${it.kw}, ${it.label}: request specifications`)}">${inner}</button>` : `<a class="lu-item" href="${esc(it.href)}" aria-label="${esc(`${it.kw}, ${it.label}: view specifications`)}">${inner}</a>`}</li>`;
   };
-  // the X-ray render sits right with an empty left for the headline; the kW bars follow where it fades out
+  // first screen = copy + facts left, the charger right (cropped to the cabinet, inside the grid); the power ladder is its own band below
   return `<section class="page-hero lu-hero" id="top">
-  ${s.image ? `<div class="lu-media">${img({ src: s.image, alt: s.imageAlt }, 'fetchpriority="high" width="2560" height="1440"')}</div>` : ''}
   <div class="wrap lu-in">
-    <div class="lu-copy">
-      <h1 class="page-title">${lines(s.title)}</h1>
-      <p class="page-sub hero-reveal">${esc(s.sub)}</p>
-      ${s.ctas?.length ? `<div class="cta-row hero-reveal">${s.ctas.map((c, i) => btn(c, { dark: true, large: !i })).join('')}</div>` : ''}
+    <div class="lu-top">
+      <div class="lu-copy">
+        <h1 class="page-title">${lines(s.title)}</h1>
+        <p class="page-sub hero-reveal">${esc(s.sub)}</p>
+        ${s.ctas?.length ? `<div class="cta-row hero-reveal">${s.ctas.map((c, i) => btn(c, { dark: true, large: !i })).join('')}</div>` : ''}
+        ${s.chips?.length ? `<ul class="lu-facts hero-reveal" aria-label="At a glance">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+      </div>
+      ${s.image ? `<figure class="lu-media">${img({ src: s.image, alt: s.imageAlt }, 'fetchpriority="high" width="1240" height="2000"')}</figure>` : ''}
     </div>
-    <div class="lu-stage">${s.lineup.map(g => `<div class="lu-group" style="--n:${g.items.length}"><p class="lu-g">${icon(g.icon)}${esc(g.group)}</p><ul>${g.items.map(item).join('')}</ul></div>`).join('')}</div>
-    ${s.chips?.length ? `<ul class="lu-facts" aria-label="At a glance">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
+    <div class="lu-ladder">
+      ${s.lineupTitle ? `<div class="lu-head"><h2>${esc(s.lineupTitle)}</h2>${s.lineupIntro ? `<p>${esc(s.lineupIntro)}</p>` : ''}</div>` : ''}
+      <div class="lu-stage">${s.lineup.map(g => `<div class="lu-group" style="--n:${g.items.length}"><p class="lu-g">${icon(g.icon)}${esc(g.group)}</p><ul>${g.items.map(item).join('')}</ul></div>`).join('')}</div>
+    </div>
   </div>
 </section>`;
 }
@@ -129,6 +134,7 @@ function hero(s, page, trail) {
 function productCard(p, dark) {
   const specs = [`2 × ${specVal(p, 'Connector Type')}`, `${perGun(p)} per gun`, `${specVal(p, 'IP Rating')} · OCPP 1.6J`];
   return `<article class="pcard">
+      <a class="pcard-img" href="/chargers/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${xray(p)}" alt="" loading="lazy" decoding="async" width="1020" height="2000"></a>
       <div class="pcard-info">
         <p class="pick-kw">${esc(p.stats[0][0].replace(/ /g, ''))}<small>kW ${p.kind}</small></p>
         <h3><a href="/chargers/${p.slug}/">${esc(p.name)}</a></h3>
@@ -201,8 +207,9 @@ function rows(s) {
     }).join('\n')}</ol>`);
   }
   const media = pic(s.slot, s.image, s.imageAlt);
+  // big stat type only for pure figures ("04"); labels like "Days 16–30" break into three lines at that size
   return section(s, `${head(s, null, dark)}
-<div class="rows${media.src ? ' rows--media' : ''}${items.every(i => i.num) ? ' rows--stats' : ''}">
+<div class="rows${media.src ? ' rows--media' : ''}${items.every(i => /^\d+$/.test(i.num)) ? ' rows--stats' : ''}">
   ${media.src ? `<figure class="rows-img">${img(media)}</figure>` : ''}
   <ol class="rows-list">${items.map((it, i) => `<li class="row"><span class="row-n">${esc(it.num || pad(i + 1))}</span><h3>${esc(it.title)}</h3><p>${esc(it.text)}</p></li>`).join('\n')}</ol>
   ${s.bullets ? `<ul class="rows-bullets">${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
@@ -217,6 +224,7 @@ function table(s) {
   <div class="tbl-wrap" tabindex="0" role="region" aria-label="${esc(s.title)}"><table class="tbl">
     <thead><tr>${s.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
     <tbody>${s.rows.map(([k, ...v]) => `<tr><th scope="row">${esc(k)}</th>${v.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('\n')}</tbody>
+    ${s.foot ? `<tfoot><tr><td></td>${s.foot.map((c, i) => `<td><a class="btn btn-ghost btn-sm" href="${esc(c.href)}" aria-label="${esc(`${c.label}: ${s.head[i + 1]}`)}">${esc(c.label)} <em>→</em></a></td>`).join('')}</tr></tfoot>` : ''}
   </table></div>
 </div>`);
 }
@@ -271,16 +279,23 @@ function render(s, page, trail) {
 }
 
 // ---------- product page ----------
-// Front-panel anatomy pins on the model's X-ray (made by editing the brochure render, same framing); the three cabinets share proportions, so one set of points fits all
+// Front-panel anatomy pins on the model's X-ray
 const perGun = p => specVal(p, 'Output Current per Gun').replace(/ Boost up to (.*)/i, ' (boost up to $1)');
 const ANATOMY = [
-  { x: 45, y: 27, title: '10.1-inch touch display', text: () => 'LCD touch panel showing both guns side by side. The touchscreen is rated IK08.' },
-  { x: 41, y: 40.5, title: 'RFID, QR and app start', text: () => 'Tap an RFID card (ISO/IEC 14443 A/B, FeliCa, MIFARE), scan the panel QR code or use the app with OTP. Auto Charge starts registered vehicles on plug-in.' },
-  { x: 45, y: 47.5, title: 'Emergency stop', text: () => 'One emergency stop button on the front panel, backed by nine electrical protections.' },
-  { x: 30, y: 58, title: 'Two CCS2 guns', text: p => `CCS2 (Combo-2) at 150–1000 V DC, ${perGun(p)} per gun, each output isolated from the other.` },
-  { x: 6, y: 72, title: '5.5 m charging cables', text: () => 'Usable cable length on each gun, so one cabinet serves two bays.' },
-  { x: 84, y: 22, title: 'Outdoor enclosure', text: () => 'GI 120 GSM body with a fire-resistant polyester coat. IP55, IK10, rated −30 °C to +55 °C.' },
+  { title: '10.1-inch touch display', text: () => 'LCD touch panel showing both guns side by side. The touchscreen is rated IK08.' },
+  { title: 'RFID, QR and app start', text: () => 'Tap an RFID card (ISO/IEC 14443 A/B, FeliCa, MIFARE), scan the panel QR code or use the app with OTP. Auto Charge starts registered vehicles on plug-in.' },
+  { title: 'Emergency stop', text: () => 'One emergency stop button on the front panel, backed by nine electrical protections.' },
+  { title: 'Two CCS2 guns', text: p => `CCS2 (Combo-2) at 150–1000 V DC, ${perGun(p)} per gun, each output isolated from the other.` },
+  { title: '5.5 m charging cables', text: () => 'Usable cable length on each gun, so one cabinet serves two bays.' },
+  { title: 'Outdoor enclosure', text: () => 'GI 120 GSM body with a fire-resistant polyester coat. IP55, IK10, rated −30 °C to +55 °C.' },
 ];
+// pin [x, y] in % of each 1020×2000 X-ray, in ANATOMY order. One camera for the set, but each cabinet's height follows
+// the brochure (plinths share y = 1900), so the panel sits lower on smaller models. Re-measure if an X-ray is replaced.
+const PINS = {
+  'neo-60-120': [[46, 34], [41, 45.5], [45.3, 51.5], [33, 60], [8.5, 72], [80, 25]],
+  'neo-180-240': [[45, 32.5], [41, 43.5], [45.1, 50], [31.5, 58], [7, 72], [81, 22.5]],
+  'neo-360': [[45, 30], [40.5, 41.5], [45, 48], [31, 56], [5.5, 72], [82, 19.5]],
+};
 const xray = p => `/assets/img/tech/${p.slug}-xray.webp`;
 const ml = v => esc(v).replace(/\n/g, '<br>');
 const LINEUP = P.pages.find(p => p.route === 'chargers')?.sections.find(s => s.lineup)?.lineup.flatMap(g => g.items) || [];
@@ -291,7 +306,8 @@ function productPage(p) {
   const cur = specVal(p, 'Output Current per Gun'), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
   const figs = [[p.stats[0][0], 'kW max output'], ['150–1000', 'V DC output voltage'], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun'], [kva, 'kVA max input']];
   const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Build', '#build'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
-  const m = p.modules;
+  const m = p.modules, pins = PINS[p.slug];
+  if (pins?.length !== ANATOMY.length) throw new Error(`PINS["${p.slug}"] needs ${ANATOMY.length} points (build.mjs)`);
   const range = [...products.map(o => ({ href: `/chargers/${o.slug}/`, kw: `${o.stats[0][0]} kW`, name: o.name, cur: o === p })), ...LINEUP.filter(i => i.quote).map(i => ({ kw: i.kw, name: i.quote, quote: true }))];
   footCta = { title: `Get a quote for the ${p.name}.`, primary: quote };
   return [
@@ -309,7 +325,7 @@ function productPage(p) {
     subnav(links, quote),
     section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>${esc(p.summary)}</h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
 <div class="anat">
-  <figure class="anat-fig"><img src="${xray(p)}" alt="${esc(`${p.name} with the front shell shown as see-through glass, revealing the power modules, controller, DC output and AC input (illustrative render)`)}" loading="lazy" decoding="async" width="1020" height="2000"><ol class="anat-pins" aria-hidden="true">${ANATOMY.map((a, i) => `<li style="--x:${a.x}%;--y:${a.y}%">${i + 1}</li>`).join('')}</ol></figure>
+  <figure class="anat-fig"><img src="${xray(p)}" alt="${esc(`${p.name} with the front shell shown as see-through glass, revealing the power modules, controller, DC output and AC input (illustrative render)`)}" loading="lazy" decoding="async" width="1020" height="2000"><ol class="anat-pins" aria-hidden="true">${pins.map(([x, y], i) => `<li style="--x:${x}%;--y:${y}%">${i + 1}</li>`).join('')}</ol></figure>
   <ol class="anat-list">${ANATOMY.map((a, i) => `<li><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
 </div>`),
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>

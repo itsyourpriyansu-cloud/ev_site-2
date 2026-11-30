@@ -262,7 +262,7 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.addEventListener('transitionend', () => { e.target.style.transitionDelay = ''; }, { once: true }); // so later hovers aren't delayed
   io.unobserve(e.target);
 }), { threshold: 0.15 });
-document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .mod, .prot-list li, .app, .rng').forEach((el, i) => {
+document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .mod, .prot-list li, .app, .rng, .lu-ladder').forEach((el, i) => {
   el.classList.add('reveal');
   el.style.transitionDelay = (i % 4) * 70 + 'ms';
   io.observe(el);

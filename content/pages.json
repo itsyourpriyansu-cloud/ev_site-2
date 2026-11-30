@@ -1,5 +1,5 @@
 {
-  "_readme": "Inner-page copy (docs/inner-pages-plan.md). Rendered by tools/build_pages.py into <route>/index.html on top of the generated homepage shell. status: APPROVED | PROPOSED | VERIFY (shown, needs sign-off) | BLOCKED (never rendered). A spec value of null renders as 'Confirmed per datasheet' (source tables disagree).",
+  "_readme": "Inner-page copy (docs/inner-pages-plan.md). Rendered by build.mjs (node build.mjs) into <route>/index.html, using index.html as the shell. status: APPROVED | PROPOSED | VERIFY (shown, needs sign-off) | BLOCKED (never rendered). A spec value of null renders as 'Confirmed per datasheet' (source tables disagree).",
   "products": [
     {
       "slug": "neo-60-120",
@@ -816,7 +816,7 @@
         ],
         [
           "IP55",
-          "Ingress"
+          "Ingress protection"
         ]
       ]
     }
@@ -827,8 +827,8 @@
       "id": "capabilities",
       "title": "Hardware backed by deployment.",
       "intro": "You need a working charging site, from design to day-to-day operation. That's what we deliver.",
-      "image": "/assets/img/deployment-cutaway.webp",
-      "imageAlt": "Cutaway of a DC charger installation showing underground cabling and the electrical panel (illustrative render)",
+      "image": "/assets/img/deployment-cutaway-v2.webp",
+      "imageAlt": "Isometric cutaway of a small charging site: two NEO chargers and a feeder cabinet on a concrete slab, with cable ducts running underground (illustrative render)",
       "head": [
         "Capability",
         "What we deliver"
@@ -932,7 +932,7 @@
       "id": "connected",
       "title": "Connected. Compatible. Controlled.",
       "items": [
-        "OCPP 1.6 communication",
+        "OCPP 1.6J communication",
         "RFID & QR authentication",
         "4G / Wi-Fi / Ethernet",
         "Remote monitoring & control",
@@ -950,7 +950,9 @@
         {
           "type": "hero",
           "title": "DC charging solutions for every scale.",
-          "sub": "From compact commercial installations to high-power charging infrastructure, ENVIZON EV offers a comprehensive range of DC charging solutions.",
+          "sub": "From compact commercial installations to high-power charging infrastructure, Envizon EV offers a comprehensive range of DC charging solutions.",
+          "lineupTitle": "Pick a power level.",
+          "lineupIntro": "Five power levels on one platform, grouped by where vehicles stop. Bar heights are to scale.",
           "chips": [
             "CCS2 · 2 guns",
             "≥ 95% peak efficiency",
@@ -1013,7 +1015,7 @@
               ]
             }
           ],
-          "image": "/assets/img/tech/neo-xray-hero.webp",
+          "image": "/assets/img/tech/neo-xray-hero-portrait.webp",
           "imageAlt": "Envizon NEO Smart Series DC fast charger with its front shell shown as see-through glass, revealing power modules, controller and wiring (illustrative render)"
         },
         {
@@ -1038,6 +1040,8 @@
         {
           "type": "cards",
           "id": "by-site",
+          "status": "BLOCKED",
+          "_note": "hidden: repeated the hero power ladder's three site groups and the range cards (UX pass 2026-11-29). Drop the status line to bring it back.",
           "layout": "split",
           "title": "Matched to where vehicles stop.",
           "items": [
@@ -1119,7 +1123,7 @@
               "Power modules",
               "2–4 × 30 kW",
               "6 × 30 kW or 6 × 40 kW",
-              "n/a"
+              "On request"
             ],
             [
               "Current per gun",
@@ -1151,6 +1155,11 @@
               "Fleet & highway",
               "Larger hubs"
             ]
+          ],
+          "foot": [
+            { "label": "Full specs", "href": "/chargers/neo-60-120/" },
+            { "label": "Full specs", "href": "/chargers/neo-180-240/" },
+            { "label": "Full specs", "href": "/chargers/neo-360/" }
           ]
         },
         {
@@ -1450,7 +1459,7 @@
                 "icon": "site",
                 "source": "Site substation",
                 "nodes": [
-                  "NEO 240 · Bay 1",
+                  "NEO 240 kW · Bay 1",
                   "NEO 360 kW · Bay 2"
                 ],
                 "sink": "Site vehicles"
@@ -1464,7 +1473,7 @@
           "tone": "dark",
           "slot": "hub-concept",
           "image": "/assets/img/night-canopy.webp",
-          "imageAlt": "A multi-bay EV charging hub at night (illustrative render)",
+          "imageAlt": "Isometric charging hub: four DC chargers under a canopy beside a glass-fronted building, with marked bays (illustrative render)",
           "title": "4 machines. 8 bays. One connected destination.",
           "intro": "A scalable hub that serves many vehicles at once, backed by integrated infrastructure, intelligent software and centralised operations.",
           "items": [

@@ -91,7 +91,7 @@ function lineupHero(s) {
         ${s.ctas?.length ? `<div class="cta-row hero-reveal">${s.ctas.map((c, i) => btn(c, { dark: true, large: !i })).join('')}</div>` : ''}
         ${s.chips?.length ? `<ul class="lu-facts hero-reveal" aria-label="At a glance">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       </div>
-      ${s.image ? `<figure class="lu-media">${img({ src: s.image, alt: s.imageAlt }, 'fetchpriority="high" width="1240" height="2000"')}</figure>` : ''}
+      ${s.units ? `<figure class="lu-media lu-trio">${s.units.map(kw => unitImg(kw, `Envizon NEO Smart Series ${kw} kW DC fast charger`, 'fetchpriority="high"')).join('')}</figure>` : ''}
     </div>
     <div class="lu-ladder">
       ${s.lineupTitle ? `<div class="lu-head"><h2>${esc(s.lineupTitle)}</h2>${s.lineupIntro ? `<p>${esc(s.lineupIntro)}</p>` : ''}</div>` : ''}
@@ -131,10 +131,21 @@ function hero(s, page, trail) {
 </section>`;
 }
 
+// the homepage picker's cut-outs (assets/img/products: 1000×1600, transparent, shared baseline), one per rating.
+// Each family is one cabinet at two ratings; captions match the picker in index.html.
+const UNITS = {
+  'neo-60-120': [['60', 'Base · 2 × 30 kW'], ['120', 'Full · 4 × 30 kW']],
+  'neo-180-240': [['180', '6 × 30 kW'], ['240', '6 × 40 kW']],
+  'neo-360': [['360', '375 A, 500 A boost'], ['480', 'Specs on request']],
+};
+const unitImg = (kw, alt, extra = 'loading="lazy" decoding="async"') => `<img src="/assets/img/products/neo-${kw}.webp" alt="${esc(alt)}" width="1000" height="1600" ${extra}>`;
+// the picker's pair: both ratings on one floor with captions. No quote button inside links (cards).
+const pair = (p, { tag = 'div', cls = '', attrs = '', quote = true } = {}) => `<${tag} class="pick-pair${cls ? ' ' + cls : ''}"${attrs}>${UNITS[p.slug].map(([kw, sub], i) => `<figure class="pick-unit">${unitImg(kw, i ? `The same cabinet at the ${kw} kW rating` : `Envizon NEO Smart Series charger, ${kw} kW rating`)}<figcaption><b>${kw} kW</b><span>${esc(sub)}</span>${quote && kw === '480' ? `<button type="button" class="pick-req" data-quote="PRODUCT_QUOTE" data-product="NEO Smart Series 480 kW">Request specs</button>` : ''}</figcaption></figure>`).join('')}</${tag}>`;
+
 function productCard(p, dark) {
   const specs = [`2 × ${specVal(p, 'Connector Type')}`, `${perGun(p)} per gun`, `${specVal(p, 'IP Rating')} · OCPP 1.6J`];
   return `<article class="pcard">
-      <a class="pcard-img" href="/chargers/${p.slug}/" tabindex="-1" aria-hidden="true"><img src="${xray(p)}" alt="" loading="lazy" decoding="async" width="1020" height="2000"></a>
+      ${pair(p, { tag: 'a', cls: 'pcard-img', attrs: ` href="/chargers/${p.slug}/" tabindex="-1" aria-hidden="true"`, quote: false })}
       <div class="pcard-info">
         <p class="pick-kw">${esc(p.stats[0][0].replace(/ /g, ''))}<small>kW ${p.kind}</small></p>
         <h3><a href="/chargers/${p.slug}/">${esc(p.name)}</a></h3>
@@ -289,14 +300,13 @@ const ANATOMY = [
   { title: '5.5 m charging cables', text: () => 'Usable cable length on each gun, so one cabinet serves two bays.' },
   { title: 'Outdoor enclosure', text: () => 'GI 120 GSM body with a fire-resistant polyester coat. IP55, IK10, rated −30 °C to +55 °C.' },
 ];
-// pin [x, y] in % of each 1020×2000 X-ray, in ANATOMY order. One camera for the set, but each cabinet's height follows
-// the brochure (plinths share y = 1900), so the panel sits lower on smaller models. Re-measure if an X-ray is replaced.
+// pin [x, y] in % of the family's top-rating cut-out (1000×1600), in ANATOMY order. null = the render doesn't show
+// that part (the 60/120 and 180/240 renders have no visible emergency stop or RFID/QR reader). Re-measure if a render changes.
 const PINS = {
-  'neo-60-120': [[46, 34], [41, 45.5], [45.3, 51.5], [33, 60], [8.5, 72], [80, 25]],
-  'neo-180-240': [[45, 32.5], [41, 43.5], [45.1, 50], [31.5, 58], [7, 72], [81, 22.5]],
-  'neo-360': [[45, 30], [40.5, 41.5], [45, 48], [31, 56], [5.5, 72], [82, 19.5]],
+  'neo-60-120': [[49, 40], null, null, [31.5, 40], [25, 62], [72.5, 28]],
+  'neo-180-240': [[36, 42], null, null, [27, 59], [5, 45], [76, 37]],
+  'neo-360': [[44, 34], [61.5, 32], [61.5, 37.5], [25, 43], [17, 68], [80.5, 66]],
 };
-const xray = p => `/assets/img/tech/${p.slug}-xray.webp`;
 const ml = v => esc(v).replace(/\n/g, '<br>');
 const LINEUP = P.pages.find(p => p.route === 'chargers')?.sections.find(s => s.lineup)?.lineup.flatMap(g => g.items) || [];
 
@@ -306,7 +316,7 @@ function productPage(p) {
   const cur = specVal(p, 'Output Current per Gun'), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
   const figs = [[p.stats[0][0], 'kW max output'], ['150–1000', 'V DC output voltage'], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun'], [kva, 'kVA max input']];
   const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Build', '#build'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
-  const m = p.modules, pins = PINS[p.slug];
+  const m = p.modules, pins = PINS[p.slug], top = p.stats[0][0].match(/\d+/g).pop();
   if (pins?.length !== ANATOMY.length) throw new Error(`PINS["${p.slug}"] needs ${ANATOMY.length} points (build.mjs)`);
   const range = [...products.map(o => ({ href: `/chargers/${o.slug}/`, kw: `${o.stats[0][0]} kW`, name: o.name, cur: o === p })), ...LINEUP.filter(i => i.quote).map(i => ({ kw: i.kw, name: i.quote, quote: true }))];
   footCta = { title: `Get a quote for the ${p.name}.`, primary: quote };
@@ -325,7 +335,7 @@ function productPage(p) {
     subnav(links, quote),
     section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>${esc(p.summary)}</h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
 <div class="anat">
-  <figure class="anat-fig"><img src="${xray(p)}" alt="${esc(`${p.name} with the front shell shown as see-through glass, revealing the power modules, controller, DC output and AC input (illustrative render)`)}" loading="lazy" decoding="async" width="1020" height="2000"><ol class="anat-pins" aria-hidden="true">${pins.map(([x, y], i) => `<li style="--x:${x}%;--y:${y}%">${i + 1}</li>`).join('')}</ol></figure>
+  <figure class="anat-fig">${unitImg(top, `${p.name} at the ${top} kW rating, front view`)}<ol class="anat-pins" aria-hidden="true">${pins.map((pt, i) => pt ? `<li style="--x:${pt[0]}%;--y:${pt[1]}%">${i + 1}</li>` : '').join('')}</ol></figure>
   <ol class="anat-list">${ANATOMY.map((a, i) => `<li><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
 </div>`),
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
@@ -338,8 +348,11 @@ ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
   <ol class="mod-rack" aria-label="${c.on} of ${m.slots} module slots filled, ${c.each} kW each">${Array.from({ length: m.slots }, (_, i) => i < c.on ? `<li class="is-on">${c.each} kW</li>` : '<li>Open slot</li>').join('')}</ol>
   <p class="mod-sum">${c.on} × ${c.each} kW modules${c.on < m.slots ? ' · add modules on site to upgrade' : ''}</p></div>
 </article>`).join('\n')}</div>` : ''}`),
-    section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">Every layer of one IP55 cabinet: a ${specVal(p, 'Sheet Metal Thickness').match(/Base frame: ([\d.]+ mm)/)[1]} galvanised base frame, the power and control assembly, and outer panels with a fire-resistant polyester coat.</p></div></div>
-<figure class="build-fig"><picture><source media="(max-width: 640px)" srcset="/assets/img/tech/neo-exploded-phone.webp" width="1200" height="1800"><img src="/assets/img/tech/neo-exploded.webp" alt="Exploded view of a NEO Smart Series cabinet: rear door, steel frame, internal sheet, power and control assembly, green side panel, cream front enclosure, touchscreen, bezel, glass cover, emergency stop, two CCS2 guns and the plinth (illustrative render)" loading="lazy" decoding="async" width="2400" height="1500"></picture></figure>`),
+    section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">One IP55 cabinet: a ${specVal(p, 'Sheet Metal Thickness').match(/Base frame: ([\d.]+ mm)/)[1]} galvanised base frame, the power and control assembly, and outer panels with a fire-resistant polyester coat.</p></div></div>
+<div class="build">
+  ${pair(p, { cls: 'build-fig' })}
+  <dl class="build-facts">${[['Frame', specVal(p, 'Sheet Metal Thickness')], ['Body', specVal(p, 'Material')], ['Finish', `${specVal(p, 'Primer Base Coat')} primer, ${specVal(p, 'Top Coat Paint')}`], ['Protection', `${specVal(p, 'IP Rating')} · ${specVal(p, 'Mechanical Impact Protection')}`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${ml(v)}</dd></div>`).join('')}</dl>
+</div>`),
     section({ id: 'specs' }, `<div class="sheet">
   <aside class="sheet-side">
     <h2>Specifications</h2>
@@ -417,7 +430,7 @@ for (const pg of P.pages.filter(p => p.status !== 'BLOCKED')) {
   const trail = [[NAMES[pg.route] || pg.title]];
   const main = live(pg.sections).map(s => render(s, pg, trail)).join('\n');
   const h = pg.sections.find(s => s.type === 'hero');
-  const heroImg = pg.status === 'PAGE_PENDING' ? null : h?.lineup ? h.image || null : pic('hero-' + pg.route, h?.image, '').src;
+  const heroImg = pg.status === 'PAGE_PENDING' ? null : h?.lineup ? (h.units ? `/assets/img/products/neo-${h.units[0]}.webp` : null) : pic('hero-' + pg.route, h?.image, '').src;
   written.push(page({ route: pg.route, title: pg.title, description: pg.description, main, heroImg, trail: [[NAMES[pg.route] || pg.title, `/${pg.route}/`]], navRoute: [pg.route] }));
 }
 for (const p of products) {

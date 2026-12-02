@@ -1,5 +1,7 @@
 # Chargers page (/chargers/): image brief
 
+> **Update (2026-12-02): CH-1 and CH-3 are no longer used on the site.** The owner chose the six homepage picker renders for every charger image; see [`homepage-chargers-images.md` §6](homepage-chargers-images.md#6-site-wide-rollout-2026-12-02). The files stay in `assets/img/tech/` but nothing references them. CH-2 is still live.
+>
 > **Status (2026-11-30): all three delivered and wired live.** CH-1 is the /chargers/ hero; CH-2 is the "Hardware backed by deployment" image (re-centred in post: the delivered file put the subject left of centre at 63% width, kept as `deployment-cutaway-v2.old.webp`); CH-3 replaced the three X-rays (originals kept as `*-xray.old.webp`) and the product-page anatomy pins were re-measured per model in `build.mjs` (`PINS`). Still open: the engineering check below. Full audit: [`docs/audit-inner-pages.md`](audit-inner-pages.md).
 
 **Your task:** generate the 3 images below and save each one with the exact file name, folder and pixel size given. Work in priority order. Don't edit any HTML, CSS or JSON, and don't overwrite an existing file. The site owner reviews every image before it goes live.

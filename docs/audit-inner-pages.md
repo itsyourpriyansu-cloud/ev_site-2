@@ -24,7 +24,7 @@
 
 **Before launch (🔴), in order:**
 1. **The quote form sends nothing.** `script.js` mocks the submit and shows "Enquiry received". Every lead is lost and the visitor is told otherwise. Wire it to the lead endpoint, or hide the form until that exists.
-2. **The homepage 3D tour uses a competitor's product.** `assets/3d/concept-eclipz-240.glb` is Plugzmart's Eclipz 240. It is unlicensed, the model shows "ECLIPZ 240" on its side, and it sits under the heading "Inside every NEO charger". Replace it with a NEO model, or remove the section.
+2. ~~**The homepage 3D tour uses a competitor's product.**~~ 🔧 Fixed 2026-12-02: the Plugzmart Eclipz 240 GLB is gone. The tour now loads `assets/3d/neo.glb`, Envizon's own cabinet with the Envizon EV logo, built by `tools/build-neo-glb.py` to the same outline (all 15 pins and 6 camera stops unchanged).
 3. **Privacy and Terms are placeholders** (`PAGE_PENDING`). The quote form asks for consent "per our Privacy Policy", so the policy has to exist before the form collects data.
 4. **Car-maker logos on the homepage** ("Built for the CCS2 electric cars on Indian roads": Tata, MG, Mahindra, Hyundai, Kia, BMW and others). Using their marks needs permission, or a switch to text names. The section also implies tested compatibility, so confirm that claim.
 5. **Launch switches:**
@@ -34,6 +34,8 @@
 ---
 
 ## 2. The /chargers/ images (CH-1, CH-2, CH-3)
+
+> **Superseded 2026-12-02:** CH-1, CH-3 and the X-ray anatomy pins were replaced site-wide by the picker renders. See [`homepage-chargers-images.md` §6](homepage-chargers-images.md#6-site-wide-rollout-2026-12-02). The table below is the record of the earlier pass.
 
 | Brief item | Delivered file | Checked against the brief | Wiring |
 |---|---|---|---|
@@ -175,7 +177,7 @@ The X-ray internals in CH-1 and CH-3 are **illustrative**: they were drawn from 
 |---|---|---|
 | Charger picker | 🔧 | Rebuilt as three site-type tabs, each showing a pair of product cut-outs (60/120, 180/240, 360/480) per `docs/homepage-chargers-images.md`. Notation is now "60/120", matching the other pages. The 480 kW unit has a "Request specs" quote button |
 | "Why" block, DC tile | 🧪 | "30 kW to 360 kW" (§3, point 6) |
-| 3D tour "Inside every NEO charger" | 🔴 | Competitor model (§1) |
+| 3D tour "Inside every NEO charger" | 🔧 | Own Envizon EV model, `tools/build-neo-glb.py` (§1) |
 | CCS2 brands strip | 🔴 | Third-party logos (§1) |
 | Process | 🟠 | 5 steps here vs 6 stages on /solutions/ and /about/ (decision D5 in `inner-pages-plan.md`). Still open |
 

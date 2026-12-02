@@ -19,25 +19,25 @@
           "icon": "bolt",
           "title": "60 kW now, 120 kW later",
           "text": "Ships with two 30 kW power modules. Add two more on site to reach 120 kW, with no new charger or footprint.",
-          "image": "/assets/img/tech/detail-power.webp"
+          "image": "/assets/img/products/neo-60-120-power.webp"
         },
         {
           "icon": "flow",
           "title": "Dynamic load switching",
           "text": "Power is shared between the two guns module by module, so both bays stay productive.",
-          "image": "/assets/img/tech/detail-guns.webp"
+          "image": "/assets/img/products/neo-60-120-guns.webp"
         },
         {
           "icon": "protocol",
           "title": "OCPP 1.6J, 2.x-ready",
           "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x.",
-          "image": "/assets/img/tech/detail-interface.webp"
+          "image": "/assets/img/products/neo-60-120-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
           "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
-          "image": "/assets/img/tech/detail-enclosure.webp"
+          "image": "/assets/img/products/neo-60-120-enclosure.webp"
         }
       ],
       "useCases": [
@@ -299,25 +299,25 @@
           "icon": "bolt",
           "title": "180 or 240 kW",
           "text": "Six power modules: 30 kW each for 180 kW, or 40 kW each for 240 kW, with up to 375 A per gun.",
-          "image": "/assets/img/tech/detail-power.webp"
+          "image": "/assets/img/products/neo-180-240-power.webp"
         },
         {
           "icon": "flow",
           "title": "Dynamic load switching",
           "text": "Power is shared between the two guns module by module, so both bays stay productive.",
-          "image": "/assets/img/tech/detail-guns.webp"
+          "image": "/assets/img/products/neo-180-240-guns.webp"
         },
         {
           "icon": "key",
           "title": "Tap, scan or plug in",
           "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
-          "image": "/assets/img/tech/detail-interface.webp"
+          "image": "/assets/img/products/neo-180-240-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
           "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
-          "image": "/assets/img/tech/detail-enclosure.webp"
+          "image": "/assets/img/products/neo-180-240-enclosure.webp"
         }
       ],
       "useCases": [
@@ -579,25 +579,25 @@
           "icon": "bolt",
           "title": "360 kW, 500 A boost",
           "text": "375 A rated per gun, boosting up to 500 A for vehicles that can take it, so stops stay short.",
-          "image": "/assets/img/tech/detail-power.webp"
+          "image": "/assets/img/products/neo-360-power.webp"
         },
         {
           "icon": "protocol",
           "title": "OCPP 1.6J, 2.x-ready",
           "text": "Connects to your CMS over Wi-Fi, Ethernet or 4G, keeps working offline, and upgrades to OCPP 2.x.",
-          "image": "/assets/img/tech/detail-guns.webp"
+          "image": "/assets/img/products/neo-360-guns.webp"
         },
         {
           "icon": "key",
           "title": "Tap, scan or plug in",
           "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
-          "image": "/assets/img/tech/detail-interface.webp"
+          "image": "/assets/img/products/neo-360-interface.webp"
         },
         {
           "icon": "shield",
           "title": "IP55, IK10, outdoors",
           "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
-          "image": "/assets/img/tech/detail-enclosure.webp"
+          "image": "/assets/img/products/neo-360-enclosure.webp"
         }
       ],
       "useCases": [
@@ -952,7 +952,7 @@
           "title": "DC charging solutions for every scale.",
           "sub": "From compact commercial installations to high-power charging infrastructure, Envizon EV offers a comprehensive range of DC charging solutions.",
           "lineupTitle": "Pick a power level.",
-          "lineupIntro": "Five power levels on one platform, grouped by where vehicles stop. Bar heights are to scale.",
+          "lineupIntro": "Six power levels on one platform, grouped by where vehicles stop. Bar heights are to scale.",
           "chips": [
             "CCS2 · 2 guns",
             "≥ 95% peak efficiency",
@@ -992,8 +992,13 @@
               "icon": "depot",
               "items": [
                 {
+                  "kw": "180 kW",
+                  "label": "Fleet depots",
+                  "href": "/chargers/neo-180-240/"
+                },
+                {
                   "kw": "240 kW",
-                  "label": "Fleet and highway",
+                  "label": "Highway sites",
                   "href": "/chargers/neo-180-240/"
                 }
               ]
@@ -1015,8 +1020,7 @@
               ]
             }
           ],
-          "image": "/assets/img/tech/neo-xray-hero-portrait.webp",
-          "imageAlt": "Envizon NEO Smart Series DC fast charger with its front shell shown as see-through glass, revealing power modules, controller and wiring (illustrative render)"
+          "units": ["120", "240", "360"]
         },
         {
           "type": "cards",

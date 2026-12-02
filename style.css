@@ -569,7 +569,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .ft-sol-sub p { grid-area: 1 / 1; opacity: 0; filter: blur(2px); transition: opacity .5s, filter .5s; }
 .ft-sol-sub p.is-active { opacity: 1; filter: none; }
 .ft-banner { position: relative; display: grid; place-items: center; min-height: 240px; overflow: hidden; background: #063d25; }
-.ft-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
+.ft-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .ft-tagline { position: relative; display: grid; overflow: hidden; padding: 10px 20px; border: 1px solid rgb(214 241 219 / .2); border-radius: 999px; background: rgb(14 28 24 / .5); -webkit-backdrop-filter: blur(10px) saturate(140%); backdrop-filter: blur(10px) saturate(140%); font: 300 17px/1.3 var(--font-head); color: var(--color-green-1); white-space: nowrap; text-align: center; }
 .ft-tagline p, .hero-words i { grid-area: 1 / 1; translate: 0 110%; opacity: 0; }
 .ft-tagline p.is-active, .hero-words i.is-active { translate: 0 0; opacity: 1; transition: translate .8s var(--pg-ease), opacity .4s; }
@@ -787,8 +787,14 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .card-meta dt { font: 600 14px var(--font-inter); color: var(--pg-ink); }
 .card-meta dd { font-size: 14.5px; line-height: 1.5; color: var(--color-green-5); }
 .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
-.build-fig { overflow: hidden; border-radius: var(--r-lg); background: rgb(9 24 19); }
-.build-fig img { display: block; width: 100%; height: auto; }
+/* product "How it's built": the family pair (the homepage picker's .pick-pair) beside the construction facts */
+.build { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: clamp(32px, 5vw, 96px); }
+.build-fig { border-radius: var(--r-lg); }
+.build-facts div { padding: 20px 0; border-bottom: 1px solid var(--pg-line); }
+.build-facts div:first-child { border-top: 1px solid var(--color-green-5); }
+.build-facts dt { font: 600 14px var(--font-inter); color: var(--pg-ink); }
+.build-facts dd { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--pg-muted); }
+@media (max-width: 63.98rem) { .build { grid-template-columns: minmax(0, 1fr); } }
 /* Section layouts (build.mjs LAYOUTS): ruled lists and type instead of boxed icon-tile grids */
 /* index: heading column left, two-column ruled list right */
 .idx { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 32px clamp(40px, 6vw, 112px); }
@@ -847,6 +853,11 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .pcard-img::after { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 26% at 50% 100%, rgb(22 177 76 / .2), transparent 72%); mix-blend-mode: screen; pointer-events: none; }
 .pcard-img img { position: absolute; inset: 28px 0 0; width: 100%; height: calc(100% - 28px); object-fit: contain; object-position: 50% 100%; transition: scale .9s var(--pg-ease); transform-origin: 50% 100%; }
 @media (hover: hover) and (pointer: fine) { .pcard:hover .pcard-img img { scale: 1.04; } }
+/* range cards show the family pair (build.mjs pair()); the glow sits on the shared floor line */
+.pcard-img.pick-pair { display: grid; height: auto; padding: 28px 20px 20px; background: radial-gradient(55% 12% at 50% 76%, rgb(22 177 76 / .22), transparent 72%), rgb(13 29 23); }
+.pcard-img.pick-pair::after { display: none; }
+.pcard-img.pick-pair img { position: static; inset: auto; width: 100%; height: clamp(200px, 17vw, 260px); }
+.pcard-img .pick-unit b { font-size: 20px; }
 .pcard-info { display: flex; flex-direction: column; padding: clamp(28px, 3vw, 40px); background: radial-gradient(70% 40% at 0% 0%, rgb(22 177 76 / .18), transparent 70%); }
 .pcard h3 { margin: 16px 0 8px; font: 300 26px/1.2 var(--font-head); letter-spacing: -.02em; color: #fff; }
 .pcard p:not(.pick-kw) { font-size: 14.5px; line-height: 1.55; color: var(--mint-muted); text-wrap: pretty; }
@@ -968,9 +979,10 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 
 /* Anatomy: numbered pins on the render, matching list; hovering a row lights its pin */
 .anat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(32px, 5vw, 96px); }
-.anat-fig { display: grid; grid-template-columns: min(100%, 380px); justify-content: center; overflow: hidden; border-radius: var(--r-lg); background: rgb(14 28 23); } /* = the X-ray's own background */
+/* the family's top-rating cut-out on the picker's dark floor; pins are % of the image box */
+.anat-fig { display: grid; grid-template-columns: min(100%, 380px); justify-content: center; overflow: hidden; padding-block: 24px 12px; border-radius: var(--r-lg); background: radial-gradient(45% 6% at 50% 96%, rgb(22 177 76 / .28), transparent 72%), rgb(14 28 23); }
 .anat-fig > img, .anat-pins { grid-area: 1 / 1; }
-.anat-fig > img { width: 100%; height: auto; }
+.anat-fig > img { width: 100%; height: auto; filter: drop-shadow(0 22px 14px rgb(0 0 0 / .45)); }
 .anat-pins { position: relative; }
 .anat-pins li { position: absolute; left: var(--x); top: var(--y); display: grid; place-items: center; width: 28px; height: 28px; margin: -14px; border-radius: 50%; background: var(--color-green-5); color: #fff; font: 600 12px var(--font-inter); box-shadow: 0 0 0 4px rgb(255 255 255 / .92), 0 6px 16px rgb(14 28 24 / .45); transition: scale .3s var(--pg-ease), background-color .2s; }
 .anat-list { border-top: 1px solid var(--color-green-5); }
@@ -1078,13 +1090,20 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .lu-hero { background: var(--noise) 50% / 512px, #0d1e17; background-blend-mode: overlay; overflow: clip; }
 .lu-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(34% 30% at 78% 46%, rgb(22 177 76 / .14), transparent 70%), radial-gradient(55% 20% at 50% 76%, rgb(22 177 76 / .22), transparent 72%); }
 .lu-in { display: grid; gap: clamp(48px, 8vh, 96px); width: 100%; padding-top: var(--h-header); padding-bottom: clamp(56px, 9vh, 104px); }
-.lu-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 32px clamp(32px, 4vw, 80px); min-height: min(calc(100svh - var(--h-header)), 980px); }
+.lu-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: 32px clamp(32px, 4vw, 80px); min-height: min(calc(100svh - var(--h-header)), 980px); }
 .lu-copy { display: grid; justify-items: start; gap: 24px; padding-block: clamp(24px, 5vh, 64px); }
 .lu-copy .page-title { max-width: none; font-size: clamp(44px, 5.4vw, 96px); }
 .lu-copy .cta-row { margin-top: 8px; }
 /* portrait render made for this window (0.62, cabinet centred, flat #0d1e17): shown whole; the edge fades only touch empty margin */
 .lu-media { justify-self: end; height: clamp(520px, calc(100svh - var(--h-header) - 48px), 900px); aspect-ratio: .62; overflow: hidden; --fade-x: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent); --fade-y: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask: var(--fade-x), var(--fade-y); -webkit-mask-composite: source-in; mask: var(--fade-x), var(--fade-y); mask-composite: intersect; }
 .lu-media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; animation: pg-settle 1.8s var(--pg-ease) both; }
+/* three family cut-outs (120 / 240 / 360) on one floor. Columns = each cabinet's drawn width in its 1000-px frame
+   (.54 / .92 / .69) plus 4% slack; the box ratio makes every frame exactly box-high, so cover trims only empty sides.
+   shortcut: widths are per render, re-measure if pages.json "units" or a render changes */
+.lu-media.lu-trio { justify-self: stretch; width: 100%; height: auto; aspect-ratio: 1.49; display: grid; grid-template-columns: .56fr .957fr .718fr; grid-template-rows: minmax(0, 1fr); gap: 3%; overflow: visible; -webkit-mask: none; mask: none; background: radial-gradient(52% 9% at 50% 97%, rgb(22 177 76 / .3), transparent 72%); }
+.lu-trio img { object-position: 50% 100%; filter: drop-shadow(0 24px 16px rgb(0 0 0 / .45)); }
+.lu-trio img:nth-child(2) { animation-delay: .08s; }
+.lu-trio img:nth-child(3) { animation-delay: .16s; }
 /* facts read as specs, not buttons */
 .lu-facts { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 12px; padding-top: 20px; border-top: 1px solid rgb(214 241 219 / .14); }
 .lu-facts li { display: inline-flex; align-items: center; gap: 10px; font: 500 14px var(--font-inter); color: var(--color-green-1); }

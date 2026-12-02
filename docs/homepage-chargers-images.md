@@ -219,3 +219,43 @@ Repeat with "240 kW". Then cut out both and normalise them to the canvas rules a
    - What are each design's dimensions? The datasheet gives one 1100 × 2000 × 850 mm cabinet for all.
 3. Is the printed "NNN kW" on the cabinet a real production marking, or only a render device? If it isn't real, drop it from the renders and label the ratings in the page captions only.
 4. Does a 480 kW datasheet exist yet? (Brochure question 2.)
+
+---
+
+## 6. Site-wide rollout (2026-12-02)
+
+The owner asked for the picker renders to be used everywhere a charger is shown. Each family is one cabinet at two ratings: 60/120, 180/240 and 360/480.
+
+### What now uses them
+
+| Where | Before | Now |
+|---|---|---|
+| /chargers/ hero | CH-1 X-ray portrait | Three cut-outs on one floor (120, 240, 360), set by `"units"` in `pages.json`. Columns follow each cabinet's drawn width (`style.css` `.lu-trio`), so all three share a height and a baseline |
+| /chargers/ "Pick a power level" | Five levels, no 180 kW | Six levels: 180 kW "Fleet depots" added to the fleet group, linking to the 180/240 page |
+| /chargers/ and /partners/ range cards | CH-3 X-rays | The family pair with captions, the same markup as the homepage picker (`build.mjs` `pair()`) |
+| Product pages: overview anatomy | X-ray with 6 pins | The family's top-rating cut-out. Pins are re-measured in `build.mjs` `PINS`. **The 60/120 and 180/240 renders show no emergency stop and no RFID/QR reader, so pins 2 and 3 are left off those two** (the list keeps all six items) |
+| Product pages: key features | Four close-ups of the old NEO (`tech/detail-*.webp`) | Four crops of the page's own family render: `products/<family>-{power,guns,interface,enclosure}.webp` |
+| Product pages: "How it's built" | Exploded view of the old NEO | The family pair beside five construction facts taken from the specs (frame, body, finish, protection) |
+| Footer banner (every page) | Old NEO gun close-up | A crop of the 120 kW render (`products/footer-banner.webp`) |
+
+The crops are cut from the 1000×1600 cut-outs, so they're only as sharp as the renders. The feature tiles are 380–520 px squares, which is soft on 2× screens. The crop boxes live in a scratch script, not the repo: if a render changes, re-cut the crops at the same boxes.
+
+### Still showing the old NEO design (needs new scene images)
+
+These are scenes, photos or videos with the old shield-bezel NEO inside them. Code can't swap a cabinet inside a picture, so each one needs a new image made with the matching new cabinet (60/120 pedestal for commercial scenes, 180/240 for fleet and highway, 360/480 for hubs):
+
+| File | Shown on |
+|---|---|
+| `assets/video/hero-charge-*.mp4` and `hero-charge-poster.webp` | Homepage hero |
+| `assets/video/partners-*.mp4` and `partners-poster.webp` | Homepage partners band |
+| `gen/stage-1` … `stage-6.webp` | Homepage, /solutions/ and /about/ process steps (stages 4–6 show chargers) |
+| `gen/seg-commercial`, `seg-cpo`, `seg-fleets`, `seg-highway`, `seg-industrial.webp` | Homepage, /solutions/, /partners/ and the product pages' Applications |
+| `gen/hero-about`, `hero-contact`, `hero-partners`, `hero-solutions.webp` | Page heroes |
+| `night-canopy.webp`, `model-turnkey.webp`, `model-distributor.webp`, `support-hub.webp`, `price-equipment.webp`, `price-project.webp`, `opportunity-network.webp` | Homepage, /solutions/ and /partners/ |
+| `deployment-cutaway-v2.webp` (CH-2) | /chargers/ "Hardware backed by deployment" |
+
+`tech/power-module.webp` (the module on the product pages' Power section) shows no cabinet and stays.
+
+### Unused now
+
+`tech/neo-*-xray*.webp`, `tech/neo-xray-hero-portrait.webp`, `tech/neo-exploded*.webp` and `tech/detail-*.webp` are no longer referenced. They're kept in case the owner wants them back; delete them before launch if not.

@@ -242,16 +242,18 @@ The crops are cut from the 1000×1600 cut-outs, so they're only as sharp as the 
 
 ### Still showing the old NEO design (needs new scene images)
 
+The generation brief for all of these is [`scene-images-new-cabinets.md`](scene-images-new-cabinets.md).
+
 These are scenes, photos or videos with the old shield-bezel NEO inside them. Code can't swap a cabinet inside a picture, so each one needs a new image made with the matching new cabinet (60/120 pedestal for commercial scenes, 180/240 for fleet and highway, 360/480 for hubs):
 
 | File | Shown on |
 |---|---|
 | `assets/video/hero-charge-*.mp4` and `hero-charge-poster.webp` | Homepage hero |
 | `assets/video/partners-*.mp4` and `partners-poster.webp` | Homepage partners band |
-| `gen/stage-1` … `stage-6.webp` | Homepage, /solutions/ and /about/ process steps (stages 4–6 show chargers) |
+| `gen/stage-2`, `stage-4`, `stage-5`, `stage-6.webp` | Homepage, /solutions/ and /about/ process steps (stages 1 and 3 have no charger) |
 | `gen/seg-commercial`, `seg-cpo`, `seg-fleets`, `seg-highway`, `seg-industrial.webp` | Homepage, /solutions/, /partners/ and the product pages' Applications |
 | `gen/hero-about`, `hero-contact`, `hero-partners`, `hero-solutions.webp` | Page heroes |
-| `night-canopy.webp`, `model-turnkey.webp`, `model-distributor.webp`, `support-hub.webp`, `price-equipment.webp`, `price-project.webp`, `opportunity-network.webp` | Homepage, /solutions/ and /partners/ |
+| `night-canopy.webp`, `model-turnkey.webp`, `model-distributor.webp`, `support-hub.webp`, `price-equipment.webp`, `price-project.webp`, `opportunity-network.webp` (some show a generic charger rather than the old NEO; all need the new cabinets) | Homepage, /solutions/ and /partners/ |
 | `deployment-cutaway-v2.webp` (CH-2) | /chargers/ "Hardware backed by deployment" |
 
 `tech/power-module.webp` (the module on the product pages' Power section) shows no cabinet and stays.

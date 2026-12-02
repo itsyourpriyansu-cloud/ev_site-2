@@ -206,8 +206,7 @@ for (const s of sections) {
 }
 
 // Charger tour: each chapter moves the 3D camera to the part in focus
-// shortcut: Plugzmart's Eclipz 240 model as a concept placeholder (not licensed, shows their ECLIPZ branding; owner asked for it back 29 Nov 2026); swap MODEL for Envizon's own NEO GLB as soon as it exists
-const MODEL = '/assets/3d/concept-eclipz-240.glb';
+const MODEL = '/assets/3d/neo.glb'; // built by tools/build-neo-glb.py
 const tour = sections.find(s => s.el.id === 'inside');
 if (tour) {
   const stage = tour.el.querySelector('.tour-stage'), mv = stage.querySelector('model-viewer'), count = tour.el.querySelector('.tour-count b');
@@ -219,7 +218,7 @@ if (tour) {
     count.textContent = String(k + 1).padStart(2, '0');
   };
   tour.onStep(Math.max(0, tour.step));
-  // the library and the 2 MB model load in idle time after the page, so the hero and its LCP image go first;
+  // the library and the model load in idle time after the page, so the hero and its LCP image go first;
   // a spinner holds the stage until the model lands, and a failure just leaves the stage empty (the card carries the content)
   stage.classList.add('wait-3d');
   const done = () => stage.classList.remove('wait-3d');

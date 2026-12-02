@@ -289,7 +289,7 @@ Not relevant here: the Cloudflare, HyperFrames/video, Figma (needs `/mcp` auth, 
 ---
 
 ## 8. Risks to know
-- `#inside` loads an **unlicensed Plugzmart concept GLB** (`assets/3d/concept-eclipz-240.glb`, flagged in `script.js`). It must be swapped for Envizon's own model before any public deploy.
+- ~~`#inside` loads an unlicensed Plugzmart concept GLB.~~ Resolved 2026-12-02: `assets/3d/neo.glb`, built by `tools/build-neo-glb.py`.
 - Every product name, spec and image needs the signed white-label/supply agreement (envizon_ev decision 1).
 - Lead submission is mocked; Privacy/Terms have no legal text; the sales email is unverified.
 - Root-absolute paths assume hosting at the domain root.

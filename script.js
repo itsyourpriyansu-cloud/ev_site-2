@@ -177,7 +177,7 @@ function update() {
     const spread = pinned ? Math.min(1, p / 0.25) : 1;
     const step = pinned ? clamp(Math.floor(((p - 0.2) / 0.7) * s.n), 0, s.n - 1) : stepOf(p, s.n);
     if ('layers' in s.el.dataset) layoutStack(s.el, step, spread);
-    if (step !== s.step) setStep(s, step);
+    if (step !== s.step || pinned !== s.pinned) { s.pinned = pinned; setStep(s, step); }
     s.el.style.setProperty('--p', p.toFixed(3)); // rail progress line
   }
   // Why cards stack (sticky) from 48rem: the covered card dims to 20% while the next one slides from 60% of the viewport to the top
@@ -211,7 +211,8 @@ const tour = sections.find(s => s.el.id === 'inside');
 if (tour) {
   const stage = tour.el.querySelector('.tour-stage'), mv = stage.querySelector('model-viewer'), count = tour.el.querySelector('.tour-count b');
   tour.onStep = k => {
-    const [orbit, target, fov] = tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.cam.split('|');
+    // stacked (phones/tablets): every card is on screen at once, so hold one framed full view instead of zooming per chapter
+    const [orbit, target, fov] = tour.pinned === false ? ['24deg 78deg auto', 'auto', 'auto'] : tour.el.querySelector(`.tour-card [data-item="${k}"]`).dataset.cam.split('|');
     mv.setAttribute('camera-orbit', orbit); // attributes, so they apply before and after model-viewer upgrades
     mv.setAttribute('camera-target', target);
     mv.setAttribute('field-of-view', fov);

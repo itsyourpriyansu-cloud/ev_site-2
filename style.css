@@ -644,8 +644,9 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
   .rail, .layers-nav { display: none; }
   .layers-stage { height: auto; aspect-ratio: 432 / 548; max-height: 62vh; width: 100%; }
   .layers-detail { gap: 12px; }
-  .tour { grid-template-columns: 1fr; grid-template-rows: none; height: auto; padding: 0; }
+  .tour { grid-template-columns: 1fr; grid-template-rows: none; height: auto; padding-block: 0; }
   .tour-stage { position: relative; inset: auto; height: min(64vh, 520px); }
+  .tour-hot { display: none; } /* stacked: all cards show at once, so the model stays on the full view without pins */
   .tour-rail { display: none; }
   .tour-title { grid-column: 1; }
   .tour-card { grid-row: auto; gap: 12px; padding: 0; border: 0; background: none; box-shadow: none; backdrop-filter: none; }

@@ -24,7 +24,7 @@
 
 **Before launch (🔴), in order:**
 1. **The quote form sends nothing.** `script.js` mocks the submit and shows "Enquiry received". Every lead is lost and the visitor is told otherwise. Wire it to the lead endpoint, or hide the form until that exists.
-2. ~~**The homepage 3D tour uses a competitor's product.**~~ 🔧 Fixed 2026-12-02: the Plugzmart Eclipz 240 GLB is gone. The tour now loads `assets/3d/neo.glb`, Envizon's own cabinet with the Envizon EV logo, built by `tools/build-neo-glb.py` to the same outline (all 15 pins and 6 camera stops unchanged).
+2. ~~**The homepage 3D tour uses a competitor's product.**~~ 🔧 Fixed 2026-12-02: the Plugzmart Eclipz 240 GLB is gone. The tour now loads `assets/3d/neo.glb`, Envizon's own cabinet with the Envizon EV logo, built by `tools/build-neo-glb.py`. Rebuilt 2026-12-03 as the charcoal-and-lime 360 kW cabinet from the product render (`assets/img/products/neo-360.webp`); the 15 pins and 6 camera stops in `#inside` moved onto the new geometry.
 3. **Privacy and Terms are placeholders** (`PAGE_PENDING`). The quote form asks for consent "per our Privacy Policy", so the policy has to exist before the form collects data.
 4. **Car-maker logos on the homepage** ("Built for the CCS2 electric cars on Indian roads": Tata, MG, Mahindra, Hyundai, Kia, BMW and others). Using their marks needs permission, or a switch to text names. The section also implies tested compatibility, so confirm that claim.
 5. **Launch switches:**

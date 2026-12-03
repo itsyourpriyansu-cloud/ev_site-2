@@ -298,7 +298,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .lay-arrow { color: var(--color-green-3); }
 .lay-swap b { font-weight: 600; color: var(--pg-ink); }
 
-/* Inside every NEO: pinned light tour; card left, charger stage behind it on the right, chapter rail far right */
+/* Inside every EnviQ: pinned light tour; card left, charger stage behind it on the right, chapter rail far right */
 .inside { background: var(--bg-dark); background-blend-mode: overlay; }
 .inside .sticky { background: radial-gradient(50% 60% at 64% 58%, rgb(214 241 219 / .16), transparent 70%); }
 .tour-stage { position: absolute; inset: -24px 0 0 30%; z-index: 0; pointer-events: none; }
@@ -958,8 +958,8 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .callout ul { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 12px; align-content: center; }
 
 
-/* Product page (NEO Smart Series): stage hero, anatomy, power modules, spec sheet, protection, applications, range.
-   --cream is the brochure's product-render background, so the real NEO renders sit on it seamlessly. */
+/* Product page (EnviQ Smart Series): stage hero, anatomy, power modules, spec sheet, protection, applications, range.
+   --cream is the brochure's product-render background, so the real EnviQ renders sit on it seamlessly. */
 :root { --cream: #f6f3ec; }
 .pd-hero { overflow: clip; }
 .pd-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(38% 52% at 74% 52%, rgb(22 177 76 / .26), transparent 72%), radial-gradient(60% 40% at 74% 100%, rgb(113 191 69 / .12), transparent 70%); }
@@ -1068,7 +1068,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .app-go { position: absolute; right: 20px; bottom: 22px; color: var(--pg-ink); transition: translate .3s var(--pg-ease); }
 @media (hover: hover) and (pointer: fine) { a.app:hover { box-shadow: 0 24px 48px -28px rgb(14 28 24 / .4); } a.app:hover .app-img img { scale: 1.04; } a.app:hover .app-go { translate: 4px 0; } }
 
-/* The range: every NEO on the brochure cream, current model outlined */
+/* The range: every EnviQ on the brochure cream, current model outlined */
 .rng-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .rng-list li { display: flex; }
 .rng { display: flex; flex-direction: column; width: 100%; padding: 8px 8px 20px; border: 1px solid var(--pg-line); border-radius: var(--r-lg); background: #fff; text-align: left; transition: border-color .3s, box-shadow .4s var(--pg-ease); }

@@ -4,13 +4,13 @@
   "hero-chargers": {
    "file": "/assets/img/gen/hero-chargers.webp",
    "fallback": "/assets/img/charger-240.webp",
-   "alt": "Three Envizon NEO Smart Series DC fast chargers under a canopy at dusk, one charging a white SUV (illustrative render)",
+   "alt": "Three Envizon EnviQ Smart Series DC fast chargers under a canopy at dusk, one charging a white SUV (illustrative render)",
    "approved": true
   },
   "hero-solutions": {
    "file": "/assets/img/gen/hero-solutions.webp",
    "fallback": "/assets/img/night-canopy.webp",
-   "alt": "Dusk view of a commercial forecourt with NEO DC chargers, a hatchback and two electric vans charging (illustrative render)",
+   "alt": "Dusk view of a commercial forecourt with EnviQ DC chargers, a hatchback and two electric vans charging (illustrative render)",
    "approved": true
   },
   "hero-partners": {
@@ -142,19 +142,19 @@
   "scene-neo-60-120": {
    "file": "/assets/img/gen/scene-neo-60-120.webp",
    "fallback": "/assets/img/charger-120.webp",
-   "alt": "Envizon NEO Smart 60/120 charging a white hatchback outside a commercial building at dusk (illustrative render)",
+   "alt": "Envizon EnviQ Smart 60/120 charging a white hatchback outside a commercial building at dusk (illustrative render)",
    "approved": true
   },
   "scene-neo-180-240": {
    "file": "/assets/img/gen/scene-neo-180-240.webp",
    "fallback": "/assets/img/charger-240.webp",
-   "alt": "Envizon NEO Smart Series charger at a logistics depot (illustrative render)",
+   "alt": "Envizon EnviQ Smart Series charger at a logistics depot (illustrative render)",
    "approved": true
   },
   "scene-neo-360": {
    "file": "/assets/img/gen/scene-neo-360.webp",
    "fallback": "/assets/img/charger-120.webp",
-   "alt": "Envizon NEO Smart Series charger at a highway charging hub (illustrative render)",
+   "alt": "Envizon EnviQ Smart Series charger at a highway charging hub (illustrative render)",
    "approved": true
   }
  }

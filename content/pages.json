@@ -3,8 +3,8 @@
   "products": [
     {
       "slug": "neo-60-120",
-      "name": "NEO Smart Series 60/120 kW",
-      "model": "NEO Smart Series 60/120 kW",
+      "name": "EnviQ Smart Series 60/120 kW",
+      "model": "EnviQ Smart Series 60/120 kW",
       "kind": "DC",
       "power": [
         "60 kW",
@@ -283,8 +283,8 @@
     },
     {
       "slug": "neo-180-240",
-      "name": "NEO Smart Series 180/240 kW",
-      "model": "NEO Smart Series 180/240 kW",
+      "name": "EnviQ Smart Series 180/240 kW",
+      "model": "EnviQ Smart Series 180/240 kW",
       "kind": "DC",
       "power": [
         "180 kW",
@@ -563,8 +563,8 @@
     },
     {
       "slug": "neo-360",
-      "name": "NEO Smart Series 360 kW",
-      "model": "NEO Smart Series 360 kW",
+      "name": "EnviQ Smart Series 360 kW",
+      "model": "EnviQ Smart Series 360 kW",
       "kind": "DC",
       "power": [
         "360 kW",
@@ -828,7 +828,7 @@
       "title": "Hardware backed by deployment.",
       "intro": "You need a working charging site, from design to day-to-day operation. That's what we deliver.",
       "image": "/assets/img/deployment-cutaway-v2.webp",
-      "imageAlt": "Isometric cutaway of a small charging site: two NEO chargers and a feeder cabinet on a concrete slab, with cable ducts running underground (illustrative render)",
+      "imageAlt": "Isometric cutaway of a small charging site: two EnviQ chargers and a feeder cabinet on a concrete slab, with cable ducts running underground (illustrative render)",
       "head": [
         "Capability",
         "What we deliver"
@@ -836,7 +836,7 @@
       "rows": [
         [
           "Hardware portfolio",
-          "NEO Smart Series DC fast chargers, 60–360 kW, CCS2 dual-output"
+          "EnviQ Smart Series DC fast chargers, 60–360 kW, CCS2 dual-output"
         ],
         [
           "User access",
@@ -944,8 +944,8 @@
     {
       "route": "chargers",
       "status": "PROPOSED",
-      "title": "DC Fast Chargers, 60–360 kW | NEO Smart Series | Envizon EV",
-      "description": "The Envizon NEO Smart Series: Made-in-India CCS2 DC fast chargers from 60 to 360 kW, with OCPP 1.6J, IP55 enclosures, installation and 24/7 support.",
+      "title": "DC Fast Chargers, 60–360 kW | EnviQ Smart Series | Envizon EV",
+      "description": "The Envizon EnviQ Smart Series: Made-in-India CCS2 DC fast chargers from 60 to 360 kW, with OCPP 1.6J, IP55 enclosures, installation and 24/7 support.",
       "sections": [
         {
           "type": "hero",
@@ -1015,7 +1015,7 @@
                 {
                   "kw": "480 kW",
                   "label": "High-capacity sites",
-                  "quote": "NEO Smart Series 480 kW"
+                  "quote": "EnviQ Smart Series 480 kW"
                 }
               ]
             }
@@ -1027,7 +1027,7 @@
           "id": "range",
           "tone": "dark",
           "layout": "split",
-          "title": "NEO Smart Series.",
+          "title": "EnviQ Smart Series.",
           "intro": "Dual-output CCS2 DC fast chargers on one platform: field-upgradable power modules, ≥ 95% peak efficiency and IP55 outdoor enclosures. The 480 kW model for high-capacity sites is quoted on request.",
           "items": [
             {
@@ -1057,13 +1057,13 @@
               "text": "60–120 kW. Urban charging, retail, hospitality and commercial sites.",
               "links": [
                 {
-                  "label": "NEO Smart Series 60/120 kW",
+                  "label": "EnviQ Smart Series 60/120 kW",
                   "href": "/chargers/neo-60-120/"
                 },
                 {
                   "label": "Request quote",
                   "type": "PRODUCT_QUOTE",
-                  "product": "NEO Smart Series 60/120 kW"
+                  "product": "EnviQ Smart Series 60/120 kW"
                 }
               ]
             },
@@ -1075,13 +1075,13 @@
               "text": "180–240 kW. Fleet depots, logistics hubs and highway stops.",
               "links": [
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 },
                 {
                   "label": "Request quote",
                   "type": "PRODUCT_QUOTE",
-                  "product": "NEO Smart Series 180/240 kW"
+                  "product": "EnviQ Smart Series 180/240 kW"
                 }
               ]
             },
@@ -1093,13 +1093,13 @@
               "text": "360 kW. High-capacity hubs, heavy-fleet depots and intercity corridors.",
               "links": [
                 {
-                  "label": "NEO Smart Series 360 kW",
+                  "label": "EnviQ Smart Series 360 kW",
                   "href": "/chargers/neo-360/"
                 },
                 {
                   "label": "Request quote",
                   "type": "PRODUCT_QUOTE",
-                  "product": "NEO Smart Series 360 kW"
+                  "product": "EnviQ Smart Series 360 kW"
                 }
               ]
             }
@@ -1108,13 +1108,13 @@
         {
           "type": "table",
           "id": "compare",
-          "title": "Compare the NEO range side by side.",
+          "title": "Compare the EnviQ range side by side.",
           "intro": "Shared across the range: 150–1000 V DC, CCS2 with 5.5 m cables, 10.1-inch touch display, OCPP 1.6J, IP55 and IK10.",
           "head": [
             "Specification",
-            "NEO 60/120 kW",
-            "NEO 180/240 kW",
-            "NEO 360 kW"
+            "EnviQ 60/120 kW",
+            "EnviQ 180/240 kW",
+            "EnviQ 360 kW"
           ],
           "rows": [
             [
@@ -1298,11 +1298,11 @@
               ],
               "chips": [
                 {
-                  "label": "NEO Smart Series 60/120 kW",
+                  "label": "EnviQ Smart Series 60/120 kW",
                   "href": "/chargers/neo-60-120/"
                 },
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 }
               ],
@@ -1315,8 +1315,8 @@
                 "icon": "mall",
                 "source": "Building supply",
                 "nodes": [
-                  "NEO 60/120 kW · Gun A",
-                  "NEO 60/120 kW · Gun B"
+                  "EnviQ 60/120 kW · Gun A",
+                  "EnviQ 60/120 kW · Gun B"
                 ],
                 "sink": "Visitors & guests"
               }
@@ -1334,11 +1334,11 @@
               ],
               "chips": [
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 },
                 {
-                  "label": "NEO Smart Series 360 kW",
+                  "label": "EnviQ Smart Series 360 kW",
                   "href": "/chargers/neo-360/"
                 }
               ],
@@ -1351,8 +1351,8 @@
                 "icon": "depot",
                 "source": "Depot transformer",
                 "nodes": [
-                  "NEO 180/240 kW · 2 guns",
-                  "NEO 180/240 kW · 2 guns"
+                  "EnviQ 180/240 kW · 2 guns",
+                  "EnviQ 180/240 kW · 2 guns"
                 ],
                 "sink": "Fleet vehicles"
               }
@@ -1370,11 +1370,11 @@
               ],
               "chips": [
                 {
-                  "label": "NEO Smart Series 60/120 kW",
+                  "label": "EnviQ Smart Series 60/120 kW",
                   "href": "/chargers/neo-60-120/"
                 },
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 }
               ],
@@ -1387,8 +1387,8 @@
                 "icon": "protocol",
                 "source": "Grid connection",
                 "nodes": [
-                  "NEO charger · Site 1",
-                  "NEO charger · Site 2"
+                  "EnviQ charger · Site 1",
+                  "EnviQ charger · Site 2"
                 ],
                 "sink": "Your CMS / CPMS"
               }
@@ -1400,17 +1400,17 @@
               "bullets": [
                 "180–360 kW for short stops",
                 "Site selection, traffic and power assessment",
-                "Up to 500 A boost on the NEO Smart Series 360 kW",
+                "Up to 500 A boost on the EnviQ Smart Series 360 kW",
                 "Offline operation where networks are patchy",
                 "24/7 support availability"
               ],
               "chips": [
                 {
-                  "label": "NEO Smart Series 360 kW",
+                  "label": "EnviQ Smart Series 360 kW",
                   "href": "/chargers/neo-360/"
                 },
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 }
               ],
@@ -1423,8 +1423,8 @@
                 "icon": "highway",
                 "source": "HT supply",
                 "nodes": [
-                  "NEO 360 kW · 2 guns",
-                  "NEO 360 kW · 2 guns"
+                  "EnviQ 360 kW · 2 guns",
+                  "EnviQ 360 kW · 2 guns"
                 ],
                 "sink": "Intercity drivers"
               }
@@ -1442,15 +1442,15 @@
               ],
               "chips": [
                 {
-                  "label": "NEO Smart Series 60/120 kW",
+                  "label": "EnviQ Smart Series 60/120 kW",
                   "href": "/chargers/neo-60-120/"
                 },
                 {
-                  "label": "NEO Smart Series 180/240 kW",
+                  "label": "EnviQ Smart Series 180/240 kW",
                   "href": "/chargers/neo-180-240/"
                 },
                 {
-                  "label": "NEO Smart Series 360 kW",
+                  "label": "EnviQ Smart Series 360 kW",
                   "href": "/chargers/neo-360/"
                 }
               ],
@@ -1463,8 +1463,8 @@
                 "icon": "site",
                 "source": "Site substation",
                 "nodes": [
-                  "NEO 240 kW · Bay 1",
-                  "NEO 360 kW · Bay 2"
+                  "EnviQ 240 kW · Bay 1",
+                  "EnviQ 360 kW · Bay 2"
                 ],
                 "sink": "Site vehicles"
               }
@@ -1484,7 +1484,7 @@
             {
               "num": "04",
               "title": "Charging machines",
-              "text": "Dual-output NEO chargers that share power between their guns."
+              "text": "Dual-output EnviQ chargers that share power between their guns."
             },
             {
               "num": "08",
@@ -1612,7 +1612,7 @@
             },
             {
               "q": "Can we start small and add capacity later?",
-              "a": "Yes. NEO chargers take extra power modules in the field, and we design the electrical scope for expansion, so growth does not mean starting over."
+              "a": "Yes. EnviQ chargers take extra power modules in the field, and we design the electrical scope for expansion, so growth does not mean starting over."
             },
             {
               "q": "What support do you provide after launch?",
@@ -1845,7 +1845,7 @@
             }
           ],
           "layout": "split",
-          "intro": "The NEO Smart Series, 60 to 360 kW, backed by our software, installation and 24/7 support."
+          "intro": "The EnviQ Smart Series, 60 to 360 kW, backed by our software, installation and 24/7 support."
         },
         {
           "type": "cards",
@@ -2184,7 +2184,7 @@
         {
           "type": "chips",
           "title": "Built to recognised standards.",
-          "intro": "The NEO Smart Series is designed to these standards. Certificates are shared per model on request.",
+          "intro": "The EnviQ Smart Series is designed to these standards. Certificates are shared per model on request.",
           "items": [
             "CE / Combo-2",
             "DIN 70121",
@@ -2246,7 +2246,7 @@
             {
               "icon": "plug",
               "title": "Charger quote",
-              "text": "Pricing for a NEO charger or configuration.",
+              "text": "Pricing for an EnviQ charger or configuration.",
               "links": [
                 {
                   "label": "Request a quote",

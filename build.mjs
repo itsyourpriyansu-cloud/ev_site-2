@@ -75,7 +75,7 @@ const specVal = (p, ...names) => p.specs.flatMap(g => g.rows).find(([k, v]) => n
 console.assert(kw({ power: ['7.4 kW', '11 kW', '22 kW'] }) === '7.4–22' && kw({ power: ['3.3 kW'] }) === '3.3' && kw({ power: ['7.4 kW', '22 kW', '1–2 guns'] }) === '7.4–22', 'kw');
 
 // ---------- section renderers ----------
-// brochure "Product portfolio": the five NEO models as power bars at their true relative kW, grouped by site type
+// brochure "Product portfolio": the five EnviQ models as power bars at their true relative kW, grouped by site type
 function lineupHero(s) {
   const item = it => {
     const inner = `${kwBar(it.kw)}<b>${esc(it.kw)}</b><small>${esc(it.label)}${it.quote ? ', specs on request' : ''}</small>`;
@@ -91,7 +91,7 @@ function lineupHero(s) {
         ${s.ctas?.length ? `<div class="cta-row hero-reveal">${s.ctas.map((c, i) => btn(c, { dark: true, large: !i })).join('')}</div>` : ''}
         ${s.chips?.length ? `<ul class="lu-facts hero-reveal" aria-label="At a glance">${s.chips.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}
       </div>
-      ${s.units ? `<figure class="lu-media lu-trio">${s.units.map(kw => unitImg(kw, `Envizon NEO Smart Series ${kw} kW DC fast charger`, 'fetchpriority="high"')).join('')}</figure>` : ''}
+      ${s.units ? `<figure class="lu-media lu-trio">${s.units.map(kw => unitImg(kw, `Envizon EnviQ Smart Series ${kw} kW DC fast charger`, 'fetchpriority="high"')).join('')}</figure>` : ''}
     </div>
     <div class="lu-ladder">
       ${s.lineupTitle ? `<div class="lu-head"><h2>${esc(s.lineupTitle)}</h2>${s.lineupIntro ? `<p>${esc(s.lineupIntro)}</p>` : ''}</div>` : ''}
@@ -140,7 +140,7 @@ const UNITS = {
 };
 const unitImg = (kw, alt, extra = 'loading="lazy" decoding="async"') => `<img src="/assets/img/products/neo-${kw}.webp" alt="${esc(alt)}" width="1000" height="1600" ${extra}>`;
 // the picker's pair: both ratings on one floor with captions. No quote button inside links (cards).
-const pair = (p, { tag = 'div', cls = '', attrs = '', quote = true } = {}) => `<${tag} class="pick-pair${cls ? ' ' + cls : ''}"${attrs}>${UNITS[p.slug].map(([kw, sub], i) => `<figure class="pick-unit">${unitImg(kw, i ? `The same cabinet at the ${kw} kW rating` : `Envizon NEO Smart Series charger, ${kw} kW rating`)}<figcaption><b>${kw} kW</b><span>${esc(sub)}</span>${quote && kw === '480' ? `<button type="button" class="pick-req" data-quote="PRODUCT_QUOTE" data-product="NEO Smart Series 480 kW">Request specs</button>` : ''}</figcaption></figure>`).join('')}</${tag}>`;
+const pair = (p, { tag = 'div', cls = '', attrs = '', quote = true } = {}) => `<${tag} class="pick-pair${cls ? ' ' + cls : ''}"${attrs}>${UNITS[p.slug].map(([kw, sub], i) => `<figure class="pick-unit">${unitImg(kw, i ? `The same cabinet at the ${kw} kW rating` : `Envizon EnviQ Smart Series charger, ${kw} kW rating`)}<figcaption><b>${kw} kW</b><span>${esc(sub)}</span>${quote && kw === '480' ? `<button type="button" class="pick-req" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 480 kW">Request specs</button>` : ''}</figcaption></figure>`).join('')}</${tag}>`;
 
 function productCard(p, dark) {
   const specs = [`2 × ${specVal(p, 'Connector Type')}`, `${perGun(p)} per gun`, `${specVal(p, 'IP Rating')} · OCPP 1.6J`];
@@ -324,7 +324,7 @@ function productPage(p) {
 `<section class="page-hero pd-hero" id="top">
   <div class="wrap pd-hero-in">
     <div class="pd-copy">
-      <h1 class="pd-title"><span class="pd-series">NEO Smart Series</span><span class="pd-kw">${lines(kwTxt)}</span></h1>
+      <h1 class="pd-title"><span class="pd-series">EnviQ Smart Series</span><span class="pd-kw">${lines(kwTxt)}</span></h1>
       <p class="pd-line hero-reveal">${esc(p.line)}</p>
       <p class="page-sub hero-reveal">${esc(p.tagline)}</p>
       <div class="cta-row hero-reveal">${btn(quote, { dark: true, large: true })}${btn({ label: 'See specifications', href: '#specs' }, { dark: true })}</div>
@@ -376,7 +376,7 @@ ${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
   const inner = `<figure class="app-img">${img({ src: ph.src, alt: '' })}</figure><div class="app-body">${icon(u.icon)}<h3>${esc(u.title)}</h3><p>${esc(u.text)}</p></div>`;
   return `<li>${seg ? `<a class="app" href="/solutions/#${seg}">${inner}<span class="app-go" aria-hidden="true">→</span></a>` : `<div class="app">${inner}</div>`}</li>`;
 }).join('\n')}</ul>`),
-    section({ id: 'range' }, `<div class="head-row"><div class="head-copy"><h2>The NEO Smart Series range</h2></div>${btn({ label: 'All chargers', href: '/chargers/' })}</div>
+    section({ id: 'range' }, `<div class="head-row"><div class="head-copy"><h2>The EnviQ Smart Series range</h2></div>${btn({ label: 'All chargers', href: '/chargers/' })}</div>
 <ul class="rng-list">${range.map(r => {
   const inner = `<span class="rng-viz">${kwBar(r.kw)}</span><span class="rng-kw">${esc(r.kw)}</span><span class="rng-name">${esc(r.name)}</span><span class="rng-tag">${r.cur ? 'You are viewing this model' : r.quote ? 'Specifications on request' : 'View specifications →'}</span>`;
   return `<li>${r.quote ? `<button type="button" class="rng" data-quote="PRODUCT_QUOTE" data-product="${esc(r.name)}">${inner}</button>` : `<a class="rng${r.cur ? ' is-current' : ''}" href="${r.href}"${r.cur ? ' aria-current="page"' : ''}>${inner}</a>`}</li>`;

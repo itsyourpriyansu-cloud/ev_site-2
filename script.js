@@ -262,7 +262,7 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.addEventListener('transitionend', () => { e.target.style.transitionDelay = ''; }, { once: true }); // so later hovers aren't delayed
   io.unobserve(e.target);
 }), { threshold: 0.15 });
-document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .mod, .prot-list li, .app, .rng, .lu-ladder').forEach((el, i) => {
+document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .prot-list li, .app, .rng, .lu-ladder').forEach((el, i) => {
   el.classList.add('reveal');
   el.style.transitionDelay = (i % 4) * 70 + 'ms';
   io.observe(el);
@@ -298,26 +298,6 @@ const solNames = all('.ft-sol-names a'), solDots = all('.ft-sol-dots button');
 const pickSol = cycle([all('.ft-sol-ico span'), solNames, solDots, all('.ft-sol-sub p')], 5000);
 solNames.forEach((a, i) => ['pointerenter', 'focus'].forEach(ev => a.addEventListener(ev, () => pickSol(i))));
 solDots.forEach((b, i) => b.addEventListener('click', () => pickSol(i)));
-
-// Solutions: one image card trails the cursor over the rows (lerped, tilting with speed); each row wipes its own image in
-const solList = document.querySelector('.sol-list'), solFloat = document.querySelector('.sol-float');
-if (solFloat && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const imgs = [...solFloat.children];
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, cur = -1;
-  const tick = () => {
-    const dx = tx - x, k = reduceMotion ? 1 : 0.14;
-    x += dx * k; y += (ty - y) * k;
-    solFloat.style.transform = `translate(${x}px, ${y}px) rotate(${reduceMotion ? 0 : clamp(dx * 0.06, -8, 8)}deg)`;
-    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(tick) : 0;
-  };
-  solList.addEventListener('pointerenter', e => { x = tx = e.clientX; y = ty = e.clientY; tick(); solFloat.classList.add('is-on'); });
-  solList.addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!raf) raf = requestAnimationFrame(tick); });
-  solList.addEventListener('pointerleave', () => solFloat.classList.remove('is-on'));
-  solList.querySelectorAll('.sol-row').forEach((row, i) => row.addEventListener('pointerenter', () => {
-    imgs.forEach((im, j) => { im.classList.toggle('is-prev', j === cur && j !== i); im.classList.toggle('is-active', j === i); });
-    cur = i;
-  }));
-}
 
 // Dark surfaces: a liquid light follows the cursor. The lead blob is quick, the trail blob lags, both stretch along
 // the motion; only the innermost dark surface under the pointer lights up. Mouse only, never with reduced motion.

@@ -341,13 +341,7 @@ function productPage(p) {
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
 <div class="feats">${p.features.map(f => `<article class="feat">${f.image ? `<figure class="feat-img"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" width="1200" height="1200"></figure>` : ''}${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
     section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2>${m ? '<p class="head-note">Power comes from modules inside the cabinet and is shared between the two guns in module steps.</p>' : ''}</div>${btn(quote, { dark: true })}</div>
-<dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-${m ? `<div class="mods">${m.configs.map(c => `<article class="mod">
-  <img class="mod-img" src="/assets/img/tech/power-module.webp" alt="" loading="lazy" width="1200" height="900">
-  <div class="mod-body"><p class="mod-k">${esc(c.label)}</p><p class="mod-kw">${c.kw}<small>kW</small></p>
-  <ol class="mod-rack" aria-label="${c.on} of ${m.slots} module slots filled, ${c.each} kW each">${Array.from({ length: m.slots }, (_, i) => i < c.on ? `<li class="is-on">${c.each} kW</li>` : '<li>Open slot</li>').join('')}</ol>
-  <p class="mod-sum">${c.on} × ${c.each} kW modules${c.on < m.slots ? ' · add modules on site to upgrade' : ''}</p></div>
-</article>`).join('\n')}</div>` : ''}`),
+<dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`),
     section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">One IP55 cabinet: a ${specVal(p, 'Sheet Metal Thickness').match(/Base frame: ([\d.]+ mm)/)[1]} galvanised base frame, the power and control assembly, and outer panels with a fire-resistant polyester coat.</p></div></div>
 <div class="build">
   ${pair(p, { cls: 'build-fig' })}

@@ -26,6 +26,7 @@
   --font-inter: 'fontInter', Arial, sans-serif;
   --font-head: 'fontAntiqueLegacy', 'fontInter', Arial, sans-serif;
   --h-header: 60px;
+  --stick: calc(var(--h-header) + 32px); /* top offset for pinned side blocks */
   /* ev-env spacing: 1vw gutters (16px floor), full-width content, 96/80/60 section rhythm */
   --s-contain: clamp(16px, 3.2vw, 56px);
   --s-section: 96px;
@@ -34,6 +35,8 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--h-header) + 12px); }
+/* pages with a sticky section menu: anchors and pinned blocks clear the header and the menu (60 + 12 + 57 px) */
+html:has(.subnav) { scroll-padding-top: calc(var(--h-header) + 72px); --stick: calc(var(--h-header) + 92px); }
 /* Lenis drives the wheel; native smooth scrolling would fight it */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -145,6 +148,8 @@ body.curtain-lock { overflow: hidden; }
 /* Header (ev-env): glass logo pill + white nav pill on the left, green CTA pill on the right; no bar behind them */
 .header { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: 16px; pointer-events: none; transition: translate .4s var(--pg-ease); }
 .header.is-hidden { translate: 0 calc(-100% - 4px); }
+/* while the section menu is pinned under it, the header gets the same frosted backdrop so nothing shows through around the pills */
+.header.over-subnav::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: calc(var(--h-header) + 12px); background: rgb(255 255 255 / .92); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); }
 .header-in { display: flex; align-items: center; gap: 16px; height: 44px; }
 .header-in > *, .mobile-menu { pointer-events: auto; }
 .glass { background: rgb(14 28 24 / .5); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgb(214 241 219 / .18); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 4px 16px -8px rgb(4 22 15 / .35); color: var(--color-green-1); transition: border-color .3s ease-out, background-color .3s ease-out; }
@@ -502,7 +507,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 /* FAQ: sticky intro and help card on the left, hairline question rows on the right (the Solutions row language) */
 .faq-sec { padding: var(--s-section) 0; background: var(--white-2); border-top: 1px solid var(--pg-line); }
 .faq-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 112px); align-items: start; }
-.faq-side { position: sticky; top: calc(var(--h-header) + 32px); display: grid; gap: 32px; }
+.faq-side { position: sticky; top: var(--stick); display: grid; gap: 32px; }
 .faq-intro { display: grid; gap: 16px; }
 .faq-intro p { max-width: 28rem; font-size: 15px; line-height: 1.55; color: var(--pg-muted); text-wrap: pretty; }
 .faq-list { border-top: 1px solid var(--color-green-5); }
@@ -565,6 +570,9 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 .ft-tagline p, .hero-words i { grid-area: 1 / 1; translate: 0 110%; opacity: 0; }
 .ft-tagline p.is-active, .hero-words i.is-active { translate: 0 0; opacity: 1; transition: translate .8s var(--pg-ease), opacity .4s; }
 .ft-tagline p.is-prev, .hero-words i.is-prev { translate: 0 -110%; opacity: 0; transition: translate .8s var(--pg-ease), opacity .4s; }
+/* hero: the tight .94 leading means a word sliding up would cross the line above, so the old word fades out in place and the new one rises in after it */
+.hero-words i.is-prev { translate: 0 0; transition: opacity .25s ease-out; }
+.hero-words i.is-active { transition: translate .7s var(--pg-ease) .2s, opacity .4s .2s; }
 .ft-cta { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 20px 24px 24px var(--fp); border-right: 1px solid var(--ft-line); }
 .ft-cta h2 { max-width: 22ch; margin-bottom: 16px; font-size: clamp(26px, 2.2vw, 32px); line-height: 1.1; color: var(--color-green-1); }
 .ft-cta .btn-pill { margin-left: 0; }
@@ -790,7 +798,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 /* Section layouts (build.mjs LAYOUTS): ruled lists and type instead of boxed icon-tile grids */
 /* index: heading column left, two-column ruled list right */
 .idx { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 32px clamp(40px, 6vw, 112px); }
-.idx > .head-row { position: sticky; top: calc(var(--h-header) + 32px); margin-bottom: 0; }
+.idx > .head-row { position: sticky; top: var(--stick); margin-bottom: 0; }
 .idx > .cards-note { grid-column: 2; margin-top: 0; }
 .cards--index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 3vw, 48px); }
 .cards--index .card, .cards--pillars .card, .cards--chain .card { gap: 10px; padding: 24px 0 28px; border: 0; border-top: 1px solid var(--pg-line); border-radius: 0; background: none; box-shadow: none; }
@@ -859,7 +867,7 @@ symbol[id^="l-"] * { vector-effect: non-scaling-stroke; }
 
 /* Numbered rows (opportunity, support, 90 days, next steps) */
 .rows--media { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
-.rows-img { position: sticky; top: calc(var(--h-header) + 32px); aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); background: var(--color-green-7); }
+.rows-img { position: sticky; top: var(--stick); aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-lg); background: var(--color-green-7); }
 .rows-img img { width: 100%; height: 100%; object-fit: cover; }
 .rows-list { border-top: 1px solid var(--color-green-5); }
 .row { display: grid; grid-template-columns: 120px minmax(0, 1fr) minmax(0, 1.3fr); align-items: baseline; gap: 8px 32px; padding: 28px 0; border-bottom: 1px solid var(--pg-line); }

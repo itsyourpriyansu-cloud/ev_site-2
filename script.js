@@ -103,7 +103,7 @@ if (!curtain || reduceMotion) {
 }
 
 // Header: shadow on scroll, mobile menu, Solutions dropdown
-const header = document.getElementById('header');
+const header = document.getElementById('header'), subnav = document.querySelector('.subnav');
 const burger = document.getElementById('burger'), mobileMenu = document.getElementById('mobileMenu');
 const setMenu = open => { burger.setAttribute('aria-expanded', open); mobileMenu.classList.toggle('open', open); header.classList.toggle('menu-open', open); };
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
@@ -163,6 +163,7 @@ const whyCards = [...document.querySelectorAll('.why-card')], stacks = matchMedi
 let lastY = scrollY;
 function update() {
   header.classList.toggle('scrolled', scrollY > 40);
+  if (subnav) header.classList.toggle('over-subnav', subnav.getBoundingClientRect().top < 73); // menu pinned at 0 or 72 px
   // hide while scrolling down, back on any scroll up; stays put near the top, with a menu open or with keyboard focus inside
   const dy = scrollY - lastY;
   if (Math.abs(dy) > 6) {

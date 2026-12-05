@@ -2,6 +2,7 @@
 
 **For:** the image team (Antigravity or any image tool).
 **Your job:** make the images listed below and save each one with the exact name, folder and pixel size given. Don't edit any HTML, CSS, JS or JSON. The site developer builds the section from your files.
+**Ready-to-paste prompts for Set C (360 kW, the homepage charger):** [`exploded-prompts-set-c.md`](exploded-prompts-set-c.md).
 **This replaces:** `docs/antigravity-explorer-prompts.md`. That brief was for the old NEO cabinet, which is no longer on the site.
 
 **Reference images (attach them to your prompts):**

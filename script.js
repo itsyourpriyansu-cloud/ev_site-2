@@ -102,17 +102,12 @@ if (!curtain || reduceMotion) {
   setTimeout(finish, 4600); // hard failsafe so curtain never blocks the page
 }
 
-// Header: shadow on scroll, mobile menu, Solutions dropdown
+// Header: shadow on scroll, mobile menu (the nav dropdowns open on hover/focus in CSS)
 const header = document.getElementById('header'), subnav = document.querySelector('.subnav');
 const burger = document.getElementById('burger'), mobileMenu = document.getElementById('mobileMenu');
 const setMenu = open => { burger.setAttribute('aria-expanded', open); mobileMenu.classList.toggle('open', open); header.classList.toggle('menu-open', open); };
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
 mobileMenu.querySelectorAll('a, button').forEach(a => a.addEventListener('click', () => setMenu(false)));
-const solBtn = document.querySelector('[aria-controls="solMenu"]'), solItem = solBtn.parentElement;
-const setSol = open => { solItem.classList.toggle('open', open); solBtn.setAttribute('aria-expanded', open); };
-solBtn.addEventListener('click', () => setSol(!solItem.classList.contains('open')));
-document.addEventListener('click', e => { if (!solItem.contains(e.target)) setSol(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setSol(false); });
 
 // Background videos hold still for visitors who ask for reduced motion
 if (reduceMotion) document.querySelectorAll('video').forEach(v => v.pause());
@@ -167,7 +162,7 @@ function update() {
   // hide while scrolling down, back on any scroll up; stays put near the top, with a menu open or with keyboard focus inside
   const dy = scrollY - lastY;
   if (Math.abs(dy) > 6) {
-    header.classList.toggle('is-hidden', dy > 0 && scrollY > 120 && !header.classList.contains('menu-open') && !header.contains(document.activeElement) && !solItem.classList.contains('open'));
+    header.classList.toggle('is-hidden', dy > 0 && scrollY > 120 && !header.classList.contains('menu-open') && !header.contains(document.activeElement) && !header.querySelector('.nav-item:hover'));
     lastY = scrollY;
   }
   for (const s of sections) {
@@ -176,10 +171,11 @@ function update() {
     const { pinned, p } = measure(s.el);
     // pinned: first 25% opens the stack, then each slice activates a layer
     const spread = pinned ? Math.min(1, p / 0.25) : 1;
-    const step = pinned ? clamp(Math.floor(((p - 0.2) / 0.7) * s.n), 0, s.n - 1) : stepOf(p, s.n);
+    const step = pinned ? clamp(Math.floor(((p - 0.2) / 0.7) * s.n), 0, s.n - 1) : s.held ?? stepOf(p, s.n); // stacked: the card in view
     if ('layers' in s.el.dataset) layoutStack(s.el, step, spread);
     if (step !== s.step || pinned !== s.pinned) { s.pinned = pinned; setStep(s, step); }
     s.el.style.setProperty('--p', p.toFixed(3)); // rail progress line
+    s.onProgress?.(p, pinned);
   }
   // Why cards stack (sticky) from 48rem: the covered card dims to 20% while the next one slides from 60% of the viewport to the top
   whyCards.forEach((card, i) => {
@@ -201,9 +197,26 @@ const jumpTo = (s, k) => {
   const top = s.el.getBoundingClientRect().top + scrollY + pOfStep(k, s.n) * (s.el.offsetHeight - innerHeight);
   lenis ? lenis.scrollTo(top) : scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
 };
+// Stacked layouts (no pinning): chapter and layer cards swipe sideways (style.css). The card in view is the section's
+// step, so the layer stack lights the matching plate, and the [data-go] arrows step the carousel instead of the page.
+for (const s of sections) {
+  const track = s.el.querySelector('.tour-card, .layers-detail');
+  if (!track) continue;
+  if (!s.el.querySelector('[data-go]')) { // the tours have no arrows of their own
+    const arrow = (d, label, path) => `<button type="button" class="nav-arrow" data-go="${d}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
+    track.insertAdjacentHTML('afterend', `<div class="card-nav">${arrow(-1, 'Previous chapter', 'M15 6l-6 6 6 6')}${arrow(1, 'Next chapter', 'M9 6l6 6-6 6')}</div>`);
+  }
+  const cards = track.children, last = cards.length - 1;
+  const stride = () => cards[1].offsetLeft - cards[0].offsetLeft; // card + gap
+  // the last card may never reach the left edge, so the end of the scroll counts as the last card
+  const index = () => track.scrollLeft >= track.scrollWidth - track.clientWidth - 4 ? last : clamp(Math.round(track.scrollLeft / stride()), 0, last);
+  s.held = 0;
+  s.go = d => track.scrollTo({ left: clamp(s.held + d, 0, last) * stride(), behavior: reduceMotion ? 'auto' : 'smooth' });
+  track.addEventListener('scroll', () => { const i = index(); if (i !== s.held) { s.held = i; update(); } }, { passive: true });
+}
 for (const s of sections) {
   s.el.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => jumpTo(s, +b.closest('[data-item]').dataset.item)));
-  s.el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => jumpTo(s, clamp(s.step + +b.dataset.go, 0, s.n - 1))));
+  s.el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => (!s.pinned && s.go ? s.go(+b.dataset.go) : jumpTo(s, clamp(s.step + +b.dataset.go, 0, s.n - 1)))));
 }
 
 // Charger tour: each chapter moves the 3D camera to the part in focus
@@ -228,6 +241,122 @@ if (tour) {
   mv.addEventListener('error', done);
   const start = () => { mv.setAttribute('src', MODEL); import('https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js').catch(done); };
   addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200), { once: true });
+}
+
+// Exploded charger tour (/chargers/): the assembled charger turns to X-ray, then flies apart (scroll 0-0.19, before chapter 1);
+// each chapter then frames and lights up its own parts. Part images and boxes: tools/build-explore.py
+const xtour = sections.find(s => s.el.id === 'explode');
+if (xtour) {
+  const tour = xtour;
+  const el = tour.el, stage = el.querySelector('.tour-stage'), canvas = stage.querySelector('.tour-canvas'), whole = canvas.querySelector('.tour-whole');
+  const card = el.querySelector('.tour-card'), rail = el.querySelector('.tour-rail'), title = el.querySelector('.tour-title'), count = el.querySelector('.tour-count b');
+  const parts = [...canvas.querySelectorAll('.tour-part')];
+  const byName = Object.fromEntries(parts.map(p => [p.dataset.part, p]));
+  // each part's box as canvas fractions, read back from its inline --x/--y/--w/--h
+  const box = p => ['--x', '--y', '--w', '--h'].map(v => parseFloat(p.style.getPropertyValue(v)) / 100);
+  const union = list => {
+    const bs = list.map(box), x0 = Math.min(...bs.map(b => b[0])), y0 = Math.min(...bs.map(b => b[1]));
+    return [x0, y0, Math.max(...bs.map(b => b[0] + b[2])) - x0, Math.max(...bs.map(b => b[1] + b[3])) - y0];
+  };
+  const ALL = union(parts);
+  // fly-apart start: every part sits on the charger's centre (canvas middle, where assembled.webp stands)
+  parts.forEach(p => {
+    const [x, y, w, h] = box(p);
+    p.style.setProperty('--fx', ((0.5 - x - w / 2) * 100).toFixed(2)); // in cqw: % of canvas width
+    p.style.setProperty('--fy', ((0.5 - y - h / 2) * 50).toFixed(2)); // canvas is 2:1, so height % = half a cqw
+  });
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const ramp = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+
+  // frame: fit a canvas box into the part of the stage not covered by the title, card or rail
+  let framed = '';
+  function frame(b, key) {
+    if (key === framed) return;
+    framed = key;
+    const sr = stage.getBoundingClientRect(), W0 = canvas.offsetWidth, H0 = canvas.offsetHeight;
+    const l = Math.max(0, card.getBoundingClientRect().right + 56 - sr.left), r = Math.min(sr.width, rail.getBoundingClientRect().left - 56 - sr.left); // 56: room for labels
+    const t = Math.max(0, title.getBoundingClientRect().bottom + 24 - sr.top), btm = sr.height - 24;
+    const [x, y, w, h] = b, vw = Math.max(120, r - l), vh = Math.max(120, btm - t);
+    const s = Math.min(vw / (w * W0), vh / (h * H0), 2.4) * 0.9;
+    const tx = l + (vw - w * W0 * s) / 2 - x * W0 * s, ty = t + (vh - h * H0 * s) / 2 - y * H0 * s;
+    canvas.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${s.toFixed(4)})`;
+    canvas.style.setProperty('--zs', s.toFixed(4)); // labels counter-scale to stay one size
+  }
+
+  let intro = true;
+  function light(k) {
+    const on = intro ? [] : el.querySelector(`.tour-card [data-item="${k}"]`).dataset.parts.split(' ');
+    parts.forEach(p => {
+      const i = on.indexOf(p.dataset.part);
+      p.classList.toggle('is-on', i >= 0);
+      p.style.setProperty('--d', Math.max(0, i));
+    });
+    canvas.classList.toggle('has-focus', on.length > 0);
+    if (!intro) frame(on.length ? union(on.map(n => byName[n])) : ALL, 'ch' + k); // the intro frames itself, per scroll frame
+  }
+
+  tour.onStep = k => {
+    count.textContent = String(k + 1).padStart(2, '0');
+    light(k);
+  };
+  tour.onProgress = (p, pinned) => {
+    // stacked layouts hide the canvas and show a still, so only the pinned layout animates
+    const q = pinned && !reduceMotion ? p : 1;
+    const x = ramp(q, 0.04, 0.09), f = ramp(q, 0.09, 0.19);
+    canvas.style.setProperty('--whole', (1 - ramp(f, 0, 0.6)).toFixed(3));
+    canvas.style.setProperty('--xray', (x * (1 - ramp(f, 0, 0.6))).toFixed(3));
+    canvas.style.setProperty('--fly', (1 - ease(f)).toFixed(4));
+    canvas.style.setProperty('--parts', ramp(f, 0, 0.35).toFixed(3));
+    const nowIntro = q < 0.2;
+    canvas.classList.toggle('is-scrub', nowIntro); // no transform easing while scroll drives the zoom
+    if (nowIntro && canvas.offsetWidth) {
+      // zoom out from the whole charger to the full exploded view as the parts fly out
+      const W0 = canvas.offsetWidth, H0 = canvas.offsetHeight, e = ease(f);
+      const wb = [whole.offsetLeft / W0, whole.offsetTop / H0, whole.offsetWidth / W0, whole.offsetHeight / H0];
+      frame(wb.map((v, i) => v + (ALL[i] - v) * e), 'i' + e.toFixed(3));
+    }
+    if (nowIntro !== intro) { intro = nowIntro; light(Math.max(0, tour.step)); }
+  };
+  addEventListener('resize', () => { framed = ''; light(Math.max(0, tour.step)); tour.onProgress(measure(el).p, measure(el).pinned); });
+  tour.onProgress(measure(el).p, measure(el).pinned);
+  tour.onStep(Math.max(0, tour.step));
+
+  // pointer: parts drift with the mouse (nearer parts more) and lift when hovered; fine pointers only
+  if (!reduceMotion && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    // 1/8-scale alpha masks, so hover follows the part's outline, not its box
+    const masks = new Map();
+    parts.forEach(p => {
+      const img = p.querySelector('img');
+      const build = () => {
+        const c = document.createElement('canvas'), w = (c.width = Math.max(1, img.naturalWidth >> 3)), h = (c.height = Math.max(1, img.naturalHeight >> 3));
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(img, 0, 0, w, h);
+        masks.set(p, { w, h, a: g.getImageData(0, 0, w, h).data });
+      };
+      img.complete && img.naturalWidth ? build() : img.addEventListener('load', build, { once: true });
+    });
+    const hit = (fx, fy) => parts.findLast(p => {
+      const [x, y, w, h] = box(p), m = masks.get(p);
+      if (!m || fx < x || fx > x + w || fy < y || fy > y + h) return false;
+      return m.a[(Math.floor(((fy - y) / h) * m.h) * m.w + Math.floor(((fx - x) / w) * m.w)) * 4 + 3] > 40;
+    });
+    let raf = 0, ev = null, hovered = null;
+    stage.addEventListener('pointermove', e => {
+      ev = e;
+      raf ||= requestAnimationFrame(() => {
+        raf = 0;
+        const sr = stage.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+        canvas.style.setProperty('--mx', (((ev.clientX - sr.left) / sr.width) * 2 - 1).toFixed(3));
+        canvas.style.setProperty('--my', (((ev.clientY - sr.top) / sr.height) * 2 - 1).toFixed(3));
+        const h = intro ? null : hit((ev.clientX - cr.left) / cr.width, (ev.clientY - cr.top) / cr.height) || null;
+        if (h !== hovered) { hovered?.classList.remove('is-hover'); h?.classList.add('is-hover'); hovered = h; }
+      });
+    });
+    stage.addEventListener('pointerleave', () => {
+      hovered?.classList.remove('is-hover'); hovered = null;
+      canvas.style.setProperty('--mx', 0); canvas.style.setProperty('--my', 0);
+    });
+  }
 }
 
 // Roving-focus tablists (feature tabs, charger picker): arrow keys move and select
@@ -263,6 +392,43 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   e.target.addEventListener('transitionend', () => { e.target.style.transitionDelay = ''; }, { once: true }); // so later hovers aren't delayed
   io.unobserve(e.target);
 }), { threshold: 0.15 });
+// spec sheet: mark the group being read in the index, and keep that pill in view on the stacked strip
+const sheetNav = document.querySelector('.sheet-side ol');
+if (sheetNav) {
+  const links = [...sheetNav.querySelectorAll('a')], groups = links.map(l => document.querySelector(l.hash));
+  let cur = -1;
+  const spy = () => {
+    const line = innerHeight * 0.4;
+    let i = 0;
+    groups.forEach((g, n) => { if (g.getBoundingClientRect().top <= line) i = n; });
+    if (i === cur) return;
+    cur = i;
+    links.forEach((l, n) => l.classList.toggle('is-on', n === i));
+    links[i].setAttribute('aria-current', 'true');
+    links.forEach((l, n) => n !== i && l.removeAttribute('aria-current'));
+    if (sheetNav.scrollWidth > sheetNav.clientWidth) { const li = links[i].parentElement; sheetNav.scrollTo({ left: li.offsetLeft - (sheetNav.clientWidth - li.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  };
+  addEventListener('scroll', spy, { passive: true }); // six rect reads: cheap enough to run on every event
+  spy();
+}
+
+// product anatomy: a pin and its list item select each other on hover, focus or tap
+for (const a of document.querySelectorAll('.anat')) {
+  const els = [...a.querySelectorAll('[data-anat]')];
+  const on = i => els.forEach(el => el.classList.toggle('is-on', el.dataset.anat === i));
+  for (const el of els) {
+    const i = el.dataset.anat;
+    el.addEventListener('pointerenter', () => on(i));
+    el.addEventListener('focusin', () => on(i));
+    el.addEventListener('click', () => {
+      on(i);
+      if (!el.closest('.anat-pins')) return;
+      const item = a.querySelector(`.anat-list [data-anat="${i}"]`), r = item.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > innerHeight) lenis ? lenis.scrollTo(item, { offset: -innerHeight / 3 }) : item.scrollIntoView({ block: 'center' }); // stacked layout: the list sits below the image
+    });
+  }
+  on(els[0]?.dataset.anat);
+}
 document.querySelectorAll('.block .head-row, .sol-row, .picker, .why-intro, .step, .faq-intro, .faq-item, .faq-panel, .partners-in, .card, .pcard, .seg, .row, .stage, .feat, .spec-group, .flow li, .callout, .anat-list li, .figs > div, .prot-list li, .app, .rng, .lu-ladder').forEach((el, i) => {
   el.classList.add('reveal');
   el.style.transitionDelay = (i % 4) * 70 + 'ms';

@@ -19,7 +19,6 @@
   <link rel="preload" href="/assets/fonts/heading-thin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/img/products/neo-120.webp" as="image">
-
   <link rel="preconnect" href="https://unpkg.com" crossorigin>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -191,9 +190,8 @@
           </div>
         </div>
         <div class="nav-item">
-          <button type="button" class="nav-link" aria-haspopup="true" aria-expanded="false"
-            aria-controls="solMenu">Solutions</button>
-          <div class="dropdown" id="solMenu">
+          <a href="/solutions/" class="nav-link">Solutions</a>
+          <div class="dropdown">
             <a href="/solutions/#commercial"><b>Commercial &amp; Retail</b></a>
             <a href="/solutions/#fleets"><b>Fleet &amp; Logistics</b></a>
             <a href="/solutions/#public"><b>Public Charging Networks</b></a>
@@ -251,11 +249,198 @@
       <figure class="lu-media lu-trio"><img src="/assets/img/products/neo-120.webp" alt="Envizon EnviQ Smart Series 120 kW DC fast charger" width="1000" height="1600" fetchpriority="high"><img src="/assets/img/products/neo-240.webp" alt="Envizon EnviQ Smart Series 240 kW DC fast charger" width="1000" height="1600" fetchpriority="high"><img src="/assets/img/products/neo-360.webp" alt="Envizon EnviQ Smart Series 360 kW DC fast charger" width="1000" height="1600" fetchpriority="high"></figure>
     </div>
     <div class="lu-ladder">
-      <div class="lu-head"><h2>Pick a power level.</h2><p>Six power levels on one platform, grouped by where vehicles stop. Bar heights are to scale.</p></div>
+      <div class="lu-head"><h2>Pick a power level.</h2><p>Six power levels on one platform, grouped by where vehicles stop. Bars are drawn to scale.</p></div>
       <div class="lu-stage"><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-office"/></svg>Urban and commercial</p><ul><li><a class="lu-item" href="/chargers/neo-60-120/" aria-label="60 kW, Urban charging: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.125"></span><b>60 kW</b><small>Urban charging</small></a></li><li><a class="lu-item" href="/chargers/neo-60-120/" aria-label="120 kW, Commercial sites: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.250"></span><b>120 kW</b><small>Commercial sites</small></a></li></ul></div><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-depot"/></svg>Fleet and highway</p><ul><li><a class="lu-item" href="/chargers/neo-180-240/" aria-label="180 kW, Fleet depots: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.375"></span><b>180 kW</b><small>Fleet depots</small></a></li><li><a class="lu-item" href="/chargers/neo-180-240/" aria-label="240 kW, Highway sites: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.500"></span><b>240 kW</b><small>Highway sites</small></a></li></ul></div><div class="lu-group" style="--n:2"><p class="lu-g"><svg class="ico" aria-hidden="true"><use href="#u-site"/></svg>Larger hubs</p><ul><li><a class="lu-item" href="/chargers/neo-360/" aria-label="360 kW, Larger charging hubs: view specifications"><span class="kwbar" aria-hidden="true" style="--h:0.750"></span><b>360 kW</b><small>Larger charging hubs</small></a></li><li><button type="button" class="lu-item" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 480 kW" aria-label="480 kW, High-capacity sites: request specifications"><span class="kwbar" aria-hidden="true" style="--h:1.000"></span><b>480 kW</b><small>High-capacity sites, specs on request</small></button></li></ul></div></div>
     </div>
   </div>
 </section>
+<!-- Exploded EnviQ 360 kW tour for /chargers/ (build.mjs "html" section). Images: tools/build-explore.py -->
+<section id="explode" class="scrolly inside explode" style="--h:600vh" data-steps="6">
+      <div class="sticky">
+        <div class="wrap tour">
+          <h2 class="tour-title">Connected. Compatible. Controlled.<span class="accent">Inside every EnviQ charger.</span></h2>
+          <div class="tour-stage" aria-hidden="true">
+            <div class="tour-canvas">
+              <img class="tour-whole" src="/assets/img/explore/neo-360/assembled-cut.webp" alt="" width="433" height="866" loading="lazy" decoding="async">
+              <img class="tour-whole tour-xray" src="/assets/img/explore/neo-360/xray-cut.webp" alt="" width="433" height="866" loading="lazy" decoding="async">
+              <div class="tour-part" data-part="rear-door" style="--x:3.792%;--y:17.75%;--w:9.333%;--h:52.0%;--depth:2;--dur:5.20s;--delay:-0.00s"><img src="/assets/img/explore/neo-360/parts/rear-door.webp" alt="" width="224" height="624" loading="lazy" decoding="async"><span class="tour-tag"><b>Rear door</b><small>Vented service access</small></span></div>
+              <div class="tour-part" data-part="frame" style="--x:16.208%;--y:13.0%;--w:12.625%;--h:58.25%;--depth:3;--dur:5.57s;--delay:-0.83s"><img src="/assets/img/explore/neo-360/parts/frame.webp" alt="" width="303" height="699" loading="lazy" decoding="async"><span class="tour-tag tour-tag--mid"><b>Structural frame</b><small>Galvanised steel, 2.0 mm base</small></span></div>
+              <div class="tour-part" data-part="base" style="--x:15.708%;--y:75.5%;--w:14.667%;--h:10.667%;--depth:4;--dur:5.94s;--delay:-1.66s"><img src="/assets/img/explore/neo-360/parts/base.webp" alt="" width="352" height="128" loading="lazy" decoding="async"><span class="tour-tag"><b>Base</b><small>Sealed cable entry</small></span></div>
+              <div class="tour-part" data-part="cooling" style="--x:33.042%;--y:7.833%;--w:10.292%;--h:15.083%;--depth:6;--dur:6.31s;--delay:-2.49s"><img src="/assets/img/explore/neo-360/parts/cooling.webp" alt="" width="247" height="181" loading="lazy" decoding="async"><span class="tour-tag tour-tag--below"><b>Cooling</b><small>Rated −30 to +55 °C</small></span></div>
+              <div class="tour-part" data-part="control" style="--x:34.083%;--y:26.583%;--w:8.208%;--h:9.167%;--depth:6;--dur:6.68s;--delay:-3.32s"><img src="/assets/img/explore/neo-360/parts/control.webp" alt="" width="197" height="110" loading="lazy" decoding="async"><span class="tour-tag"><b>Control &amp; comms</b><small>OCPP 1.6J · 4G, Wi-Fi, Ethernet</small></span></div>
+              <div class="tour-part" data-part="power-modules" style="--x:31.958%;--y:39.417%;--w:12.458%;--h:17.083%;--depth:6;--dur:7.05s;--delay:-0.15s"><img src="/assets/img/explore/neo-360/parts/power-modules.webp" alt="" width="299" height="205" loading="lazy" decoding="async"><span class="tour-tag"><b>Power modules</b><small>Up to 360 kW · ≥ 95% efficiency</small></span></div>
+              <div class="tour-part" data-part="dc-output" style="--x:33.708%;--y:60.167%;--w:8.958%;--h:12.0%;--depth:6;--dur:7.42s;--delay:-0.98s"><img src="/assets/img/explore/neo-360/parts/dc-output.webp" alt="" width="215" height="144" loading="lazy" decoding="async"><span class="tour-tag"><b>DC output &amp; protection</b><small>Two isolated outputs, 150–1000 V</small></span></div>
+              <div class="tour-part" data-part="ac-input" style="--x:33.625%;--y:75.833%;--w:9.125%;--h:16.333%;--depth:6;--dur:5.39s;--delay:-1.81s"><img src="/assets/img/explore/neo-360/parts/ac-input.webp" alt="" width="219" height="196" loading="lazy" decoding="async"><span class="tour-tag"><b>AC input</b><small>415 V 3-phase · surge &amp; RCD</small></span></div>
+              <div class="tour-part" data-part="inner-sheet" style="--x:46.5%;--y:15.333%;--w:7.833%;--h:58.5%;--depth:8;--dur:5.76s;--delay:-2.64s"><img src="/assets/img/explore/neo-360/parts/inner-sheet.webp" alt="" width="188" height="702" loading="lazy" decoding="async"><span class="tour-tag tour-tag--mid"><b>Inner safety sheet</b><small>Separates the high voltage</small></span></div>
+              <div class="tour-part" data-part="side-panel" style="--x:56.375%;--y:14.0%;--w:7.583%;--h:62.917%;--depth:9;--dur:6.13s;--delay:-3.47s"><img src="/assets/img/explore/neo-360/parts/side-panel.webp" alt="" width="182" height="755" loading="lazy" decoding="async"><span class="tour-tag tour-tag--mid"><b>Side panel</b><small>IP55 louvres</small></span></div>
+              <div class="tour-part" data-part="front-door" style="--x:66.042%;--y:12.167%;--w:12.0%;--h:68.25%;--depth:11;--dur:6.50s;--delay:-0.30s"><img src="/assets/img/explore/neo-360/parts/front-door.webp" alt="" width="288" height="819" loading="lazy" decoding="async"><span class="tour-tag tour-tag--mid"><b>Front door</b><small>IK10 · fire-resistant coat</small></span></div>
+              <div class="tour-part" data-part="interface" style="--x:80.125%;--y:24.25%;--w:7.25%;--h:11.917%;--depth:13;--dur:6.87s;--delay:-1.13s"><img src="/assets/img/explore/neo-360/parts/interface.webp" alt="" width="174" height="143" loading="lazy" decoding="async"><span class="tour-tag"><b>Screen, RFID &amp; e-stop</b><small>10.1-inch touch</small></span></div>
+              <div class="tour-part" data-part="guns" style="--x:81.042%;--y:40.083%;--w:14.833%;--h:33.5%;--depth:14;--dur:7.24s;--delay:-1.96s"><img src="/assets/img/explore/neo-360/parts/guns.webp" alt="" width="356" height="402" loading="lazy" decoding="async"><span class="tour-tag"><b>Two CCS2 guns</b><small>375 A, 500 A boost</small></span></div>
+            </div>
+            <img class="tour-still" src="/assets/img/explore/neo-360/xray-cut.webp" alt="" width="433" height="866" loading="lazy" decoding="async">
+          </div>
+          <div class="tour-card" aria-live="polite">
+            <article data-item="0" data-parts="guns dc-output power-modules">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-1.webp" alt="The two CCS2 guns, DC output and power modules of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>Two guns.<br>One footprint.</h3>
+              <p>Dual-output CCS2 fast charging for commercial sites, fleets, public hubs and highways, built on field-upgradable power modules.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-connector" />
+                    </svg>Connector</dt>
+                  <dd>CCS2</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-voltage" />
+                    </svg>Voltage</dt>
+                  <dd>150–1000 V DC</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-guns" />
+                    </svg>Guns</dt>
+                  <dd>2 · 5.5 m cable</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-item="1" data-parts="interface">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-2.webp" alt="The touchscreen, card reader and emergency stop of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>See every<br>session.</h3>
+              <p>A 10.1-inch LCD touch panel shows live session progress, so drivers always know where the charge stands.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-screen" />
+                    </svg>Screen</dt>
+                  <dd>10.1-inch touch</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-shows" />
+                    </svg>Shows</dt>
+                  <dd>Live progress</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-item="2" data-parts="interface control">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-3.webp" alt="The touchscreen, card reader and control board of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>Tap to<br>start.</h3>
+              <p>Tap an RFID card, start from the app with an OTP, or let Auto Charge start registered vehicles the moment they plug in.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-card" />
+                    </svg>Card</dt>
+                  <dd>RFID</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-or" />
+                    </svg>Or</dt>
+                  <dd>App &amp; OTP</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-access" />
+                    </svg>Access</dt>
+                  <dd>Auto Charge</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-item="3" data-parts="control">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-4.webp" alt="The control and communication board of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>Paid, logged,<br>online.</h3>
+              <p>Digital payments and OCPP 1.6J, upgradable to 2.x, send every session to the CMS you choose. The charger keeps working offline if the network drops.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-payments" />
+                    </svg>Payments</dt>
+                  <dd>Digital &amp; POS</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-protocol" />
+                    </svg>Protocol</dt>
+                  <dd>OCPP 1.6J → 2.x</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-network" />
+                    </svg>Network</dt>
+                  <dd>Wi-Fi, Ethernet, 4G</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-item="4" data-parts="dc-output ac-input inner-sheet">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-5.webp" alt="The DC output, AC input and inner safety sheet of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>Guarded at<br>every fault.</h3>
+              <p>Under- and over-voltage, over-current, short circuit, residual current, surge, over-temperature and insulation-fault protection, plus an emergency stop.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-supply" />
+                    </svg>Supply</dt>
+                  <dd>Voltage, surge</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-current" />
+                    </svg>Current</dt>
+                  <dd>Over-current, short</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-earth" />
+                    </svg>Earth</dt>
+                  <dd>Residual current</dd>
+                </div>
+              </dl>
+            </article>
+            <article data-item="5" data-parts="front-door side-panel rear-door frame base cooling">
+              <img class="tour-shot" src="/assets/img/explore/neo-360/chapter-6.webp" alt="The front door, side panel, rear door, frame, base and cooling of the EnviQ 360 kW charger, taken apart" width="1200" height="900" loading="lazy" decoding="async">
+              <h3>Built for<br>Indian sites.</h3>
+              <p>A double-insulated galvanised-steel enclosure with a fire-resistant polyester finish, rated IP55 and IK10 from −30 °C to +55 °C.</p>
+              <dl class="tour-specs">
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-insulation" />
+                    </svg>Isolation</dt>
+                  <dd>Double insulated</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-access" />
+                    </svg>Rating</dt>
+                  <dd>IP55 · IK10</dd>
+                </div>
+                <div>
+                  <dt><svg class="ts-ico" aria-hidden="true">
+                      <use href="#t-supply" />
+                    </svg>Climate</dt>
+                  <dd>−30 to +55 °C</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+          <nav class="tour-rail" aria-label="Charger chapters">
+            <p class="tour-count">CH <b>01</b><span> / 06</span></p>
+            <ol>
+              <li data-item="0"><button type="button" data-jump>01<span class="sr-only"> Overview</span></button></li>
+              <li data-item="1"><button type="button" data-jump>02<span class="sr-only"> Display</span></button></li>
+              <li data-item="2"><button type="button" data-jump>03<span class="sr-only"> Start</span></button></li>
+              <li data-item="3"><button type="button" data-jump>04<span class="sr-only"> Pay &amp;
+                    connect</span></button></li>
+              <li data-item="4"><button type="button" data-jump>05<span class="sr-only"> Protection</span></button></li>
+              <li data-item="5"><button type="button" data-jump>06<span class="sr-only"> Built outdoors</span></button></li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
 <section class="block dark" id="range">
   <div class="wrap">
 <div class="head-row"><div class="head-copy"><h2>EnviQ Smart Series.</h2><p class="head-note">Dual-output CCS2 DC fast chargers on one platform: field-upgradable power modules, ≥ 95% peak efficiency and IP55 outdoor enclosures. The 480 kW model for high-capacity sites is quoted on request.</p></div></div>
@@ -264,7 +449,7 @@
       <div class="pcard-info">
         <p class="pick-kw">60/120<small>kW DC</small></p>
         <h3><a href="/chargers/neo-60-120/">EnviQ Smart Series 60/120 kW</a></h3>
-        <p>Dual-output CCS2 fast charging that starts at 60 kW and grows to 120 kW in the field, for urban and commercial sites.</p>
+        <p>Dual-output CCS2 fast charging for urban and commercial sites, with room to grow inside the same cabinet.</p>
         <ul class="pick-specs"><li>2 × CCS2 (Combo-2)</li><li>250 A per gun</li><li>IP55 · OCPP 1.6J</li></ul>
         <div class="cta-row"><button type="button" class="btn btn-primary" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 60/120 kW"><span class="bp-knob" aria-hidden="true"><svg
             class="bp-dots" viewBox="0 0 24 24">
@@ -285,7 +470,7 @@
       <div class="pcard-info">
         <p class="pick-kw">180/240<small>kW DC</small></p>
         <h3><a href="/chargers/neo-180-240/">EnviQ Smart Series 180/240 kW</a></h3>
-        <p>Dual-output CCS2 charging at 180 or 240 kW, with per-module load switching for fleet depots and highway sites.</p>
+        <p>Dual-output CCS2 charging for fleet depots, highway corridors and busy public hubs.</p>
         <ul class="pick-specs"><li>2 × CCS2 (Combo-2)</li><li>200 A / 250 A / 375 A per gun</li><li>IP55 · OCPP 1.6J</li></ul>
         <div class="cta-row"><button type="button" class="btn btn-primary" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 180/240 kW"><span class="bp-knob" aria-hidden="true"><svg
             class="bp-dots" viewBox="0 0 24 24">
@@ -306,7 +491,7 @@
       <div class="pcard-info">
         <p class="pick-kw">360<small>kW DC</small></p>
         <h3><a href="/chargers/neo-360/">EnviQ Smart Series 360 kW</a></h3>
-        <p>Ultra-high-power dual-output CCS2 charging at 360 kW, with 375 A per gun and boost up to 500 A, for larger charging hubs.</p>
+        <p>Ultra-high-power dual-output CCS2 charging for highways and larger charging hubs.</p>
         <ul class="pick-specs"><li>2 × CCS2 (Combo-2)</li><li>375 A (boost up to 500 A) per gun</li><li>IP55 · OCPP 1.6J</li></ul>
         <div class="cta-row"><button type="button" class="btn btn-primary" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 360 kW"><span class="bp-knob" aria-hidden="true"><svg
             class="bp-dots" viewBox="0 0 24 24">

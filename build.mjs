@@ -140,7 +140,7 @@ const UNITS = {
 };
 const unitImg = (kw, alt, extra = 'loading="lazy" decoding="async"') => `<img src="/assets/img/products/neo-${kw}.webp" alt="${esc(alt)}" width="1000" height="1600" ${extra}>`;
 // the picker's pair: both ratings on one floor with captions. No quote button inside links (cards).
-const pair = (p, { tag = 'div', cls = '', attrs = '', quote = true } = {}) => `<${tag} class="pick-pair${cls ? ' ' + cls : ''}"${attrs}>${UNITS[p.slug].map(([kw, sub], i) => `<figure class="pick-unit">${unitImg(kw, i ? `The same cabinet at the ${kw} kW rating` : `Envizon EnviQ Smart Series charger, ${kw} kW rating`)}<figcaption><b>${kw} kW</b><span>${esc(sub)}</span>${quote && kw === '480' ? `<button type="button" class="pick-req" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 480 kW">Request specs</button>` : ''}</figcaption></figure>`).join('')}</${tag}>`;
+const pair = (p, { tag = 'div', cls = '', attrs = '', quote = true, caps = true } = {}) => `<${tag} class="pick-pair${cls ? ' ' + cls : ''}"${attrs}>${UNITS[p.slug].map(([kw, sub], i) => `<figure class="pick-unit">${unitImg(kw, i ? `The same cabinet at the ${kw} kW rating` : `Envizon EnviQ Smart Series charger, ${kw} kW rating`)}<figcaption><b>${kw} kW</b>${caps ? `<span>${esc(sub)}</span>` : ''}${quote && kw === '480' ? `<button type="button" class="pick-req" data-quote="PRODUCT_QUOTE" data-product="EnviQ Smart Series 480 kW">Request specs</button>` : ''}</figcaption></figure>`).join('')}</${tag}>`;
 
 function productCard(p, dark) {
   const specs = [`2 × ${specVal(p, 'Connector Type')}`, `${perGun(p)} per gun`, `${specVal(p, 'IP Rating')} · OCPP 1.6J`];
@@ -281,6 +281,7 @@ function render(s, page, trail) {
     case 'chips': return chips(s);
     case 'flow': return flow(s);
     case 'callout': return callout(s);
+    case 'html': return read(s.file); // hand-written block, e.g. the exploded charger tour (content/explode.html)
     case 'jump': return subnav(s.items, PRESET[page.route]);
     case 'faq': return faq(s, PRESET[page.route]);
     case 'cta': footCta = s; return '';
@@ -293,15 +294,15 @@ function render(s, page, trail) {
 // Front-panel anatomy pins on the model's X-ray
 const perGun = p => specVal(p, 'Output Current per Gun').replace(/ Boost up to (.*)/i, ' (boost up to $1)');
 const ANATOMY = [
-  { title: '10.1-inch touch display', text: () => 'LCD touch panel showing both guns side by side. The touchscreen is rated IK08.' },
+  { title: '10.1-inch touch display', text: () => 'LCD touch panel showing both guns side by side, with the session and its progress.' },
   { title: 'RFID, QR and app start', text: () => 'Tap an RFID card (ISO/IEC 14443 A/B, FeliCa, MIFARE), scan the panel QR code or use the app with OTP. Auto Charge starts registered vehicles on plug-in.' },
-  { title: 'Emergency stop', text: () => 'One emergency stop button on the front panel, backed by nine electrical protections.' },
-  { title: 'Two CCS2 guns', text: p => `CCS2 (Combo-2) at 150–1000 V DC, ${perGun(p)} per gun, each output isolated from the other.` },
+  { title: 'Emergency stop', text: () => 'Within reach on the front panel, it cuts the output on both guns at once.' },
+  { title: 'Two CCS2 guns', text: () => 'One CCS2 (Combo-2) gun per output, so two vehicles charge side by side.' },
   { title: '5.5 m charging cables', text: () => 'Usable cable length on each gun, so one cabinet serves two bays.' },
-  { title: 'Outdoor enclosure', text: () => 'GI 120 GSM body with a fire-resistant polyester coat. IP55, IK10, rated −30 °C to +55 °C.' },
+  { title: 'Outdoor enclosure', text: () => 'Sealed outer panels around the power and control assembly, so the cabinet stands in the open.' },
 ];
 // pin [x, y] in % of the family's top-rating cut-out (1000×1600), in ANATOMY order. null = the render doesn't show
-// that part (the 60/120 and 180/240 renders have no visible emergency stop or RFID/QR reader). Re-measure if a render changes.
+// that part, and the part is left out of the list (the 60/120 and 180/240 renders show no emergency stop or RFID/QR reader). Re-measure if a render changes.
 const PINS = {
   'neo-60-120': [[49, 40], null, null, [31.5, 40], [25, 62], [72.5, 28]],
   'neo-180-240': [[36, 42], null, null, [27, 59], [5, 45], [76, 37]],
@@ -314,10 +315,14 @@ function productPage(p) {
   const quote = { label: 'Request a Quote', type: 'PRODUCT_QUOTE', product: p.name };
   const kwTxt = `${p.stats[0][0]} kW`;
   const cur = specVal(p, 'Output Current per Gun'), kva = specVal(p, 'Input Power Requirement').match(/Max (\d+) kVA/)[1];
-  const figs = [[p.stats[0][0], 'kW max output'], ['150–1000', 'V DC output voltage'], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun'], [kva, 'kVA max input']];
+  const shown = p.stats.map(s => s[1]).join(' | ');
+  const figs = [['150–1000', 'V DC output voltage', /volt/i], [cur.match(/\d+/g).join(' / '), /boost/i.test(cur) ? 'A per gun, rated / boost' : 'A per gun', /current/i], [kva, 'kVA max input', /input/i],
+    [specVal(p, 'Power Factor').match(/[\d.]+/)[0], 'Power factor at full load', /factor/i], [specVal(p, 'Peak Efficiency').replace(/\s*\*$/, ''), 'Peak efficiency', /efficien/i], [p.stats[0][0], 'kW max output', /kW/]]
+    .filter(f => !f[2].test(shown)).slice(0, 4); // the hero stats already show the rest
   const links = [['Overview', '#overview'], ['Features', '#features'], ['Power', '#power'], ['Build', '#build'], ['Specifications', '#specs'], ['Protection', '#protection'], ['Applications', '#use-cases'], ['FAQ', '#faq']];
-  const m = p.modules, pins = PINS[p.slug], top = p.stats[0][0].match(/\d+/g).pop();
+  const pins = PINS[p.slug], top = p.stats[0][0].match(/\d+/g).pop();
   if (pins?.length !== ANATOMY.length) throw new Error(`PINS["${p.slug}"] needs ${ANATOMY.length} points (build.mjs)`);
+  const parts = ANATOMY.map((a, i) => ({ ...a, pt: pins[i] })).filter(a => a.pt); // only what the render shows, numbered in order
   const range = [...products.map(o => ({ href: `/chargers/${o.slug}/`, kw: `${o.stats[0][0]} kW`, name: o.name, cur: o === p })), ...LINEUP.filter(i => i.quote).map(i => ({ kw: i.kw, name: i.quote, quote: true }))];
   footCta = { title: `Get a quote for the ${p.name}.`, primary: quote };
   return [
@@ -325,7 +330,6 @@ function productPage(p) {
   <div class="wrap pd-hero-in">
     <div class="pd-copy">
       <h1 class="pd-title"><span class="pd-series">EnviQ Smart Series</span><span class="pd-kw">${lines(kwTxt)}</span></h1>
-      <p class="pd-line hero-reveal">${esc(p.line)}</p>
       <p class="page-sub hero-reveal">${esc(p.tagline)}</p>
       <div class="cta-row hero-reveal">${btn(quote, { dark: true, large: true })}${btn({ label: 'See specifications', href: '#specs' }, { dark: true })}</div>
     </div>
@@ -333,19 +337,19 @@ function productPage(p) {
   </div>
 </section>`,
     subnav(links, quote),
-    section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>${esc(p.summary)}</h2><p class="head-note">One floor-standing cabinet, 1100 × 2000 × 850 mm, with everything a driver and an operator need on the front panel.</p></div></div>
+    section({ id: 'overview' }, `<div class="head-row"><div class="head-copy"><h2>What's on the front panel</h2><p class="head-note">One floor-standing cabinet, ${esc(specVal(p, 'Dimensions (W × H × D)'))}, with everything a driver and an operator need within reach.</p></div></div>
 <div class="anat">
-  <figure class="anat-fig">${unitImg(top, `${p.name} at the ${top} kW rating, front view`)}<ol class="anat-pins" aria-hidden="true">${pins.map((pt, i) => pt ? `<li style="--x:${pt[0]}%;--y:${pt[1]}%">${i + 1}</li>` : '').join('')}</ol></figure>
-  <ol class="anat-list">${ANATOMY.map((a, i) => `<li><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
+  <figure class="anat-fig">${unitImg(top, `${p.name} at the ${top} kW rating, front view`)}<ol class="anat-pins">${parts.map((a, i) => `<li data-anat="${i}" style="--x:${a.pt[0]}%;--y:${a.pt[1]}%"><button type="button" aria-label="${pad(i + 1)}: ${esc(a.title)}">${i + 1}</button></li>`).join('')}</ol></figure>
+  <ol class="anat-list">${parts.map((a, i) => `<li data-anat="${i}"><span class="anat-n">${pad(i + 1)}</span><div><h3>${esc(a.title)}</h3><p>${esc(a.text(p))}</p></div></li>`).join('')}</ol>
 </div>`),
     section({ id: 'features', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Key features</h2></div></div>
 <div class="feats">${p.features.map(f => `<article class="feat">${f.image ? `<figure class="feat-img"><img src="${esc(f.image)}" alt="" loading="lazy" decoding="async" width="1200" height="1200"></figure>` : ''}${icon(f.icon)}<h3>${esc(f.title)}</h3><p>${esc(f.text)}</p></article>`).join('\n')}</div>`),
-    section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2>${m ? '<p class="head-note">Power comes from modules inside the cabinet and is shared between the two guns in module steps.</p>' : ''}</div>${btn(quote, { dark: true })}</div>
+    section({ id: 'power', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Power and output</h2></div>${btn(quote, { dark: true })}</div>
 <dl class="figs">${figs.map(([v, k]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`),
-    section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">One IP55 cabinet: a ${specVal(p, 'Sheet Metal Thickness').match(/Base frame: ([\d.]+ mm)/)[1]} galvanised base frame, the power and control assembly, and outer panels with a fire-resistant polyester coat.</p></div></div>
+    section({ id: 'build' }, `<div class="head-row"><div class="head-copy"><h2>How it's built</h2><p class="head-note">One galvanised steel cabinet holds the power and control assembly and both guns, the same at either rating.</p></div></div>
 <div class="build">
-  ${pair(p, { cls: 'build-fig' })}
-  <dl class="build-facts">${[['Frame', specVal(p, 'Sheet Metal Thickness')], ['Body', specVal(p, 'Material')], ['Finish', `${specVal(p, 'Primer Base Coat')} primer, ${specVal(p, 'Top Coat Paint')}`], ['Protection', `${specVal(p, 'IP Rating')} · ${specVal(p, 'Mechanical Impact Protection')}`]].map(([k, v]) => `<div><dt>${k}</dt><dd>${ml(v)}</dd></div>`).join('')}</dl>
+  ${pair(p, { cls: 'build-fig', quote: false, caps: false })}
+  <dl class="build-facts">${[['Frame', specVal(p, 'Sheet Metal Thickness')], ['Body', specVal(p, 'Material')], ['Finish', `${specVal(p, 'Primer Base Coat')} primer, ${specVal(p, 'Top Coat Paint')}`], ['Impact rating', specVal(p, 'Mechanical Impact Protection')]].map(([k, v]) => `<div><dt>${k}</dt><dd>${ml(v)}</dd></div>`).join('')}</dl>
 </div>`),
     section({ id: 'specs' }, `<div class="sheet">
   <aside class="sheet-side">
@@ -359,10 +363,10 @@ function productPage(p) {
     <p class="spec-note">Specifications may change. All values are nominal unless stated otherwise. De-rating applies above 55 °C ambient. *Peak efficiency is stated under nominal conditions; during a charging session, actual efficiency depends on the vehicle's charging profile.</p>
   </div>
 </div>`),
-    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection</h2><p class="head-note">${p.protections.length} protections on every unit, with double insulation between the two DC outputs.</p></div></div>
+    section({ id: 'protection', tone: 'dark' }, `<div class="head-row"><div class="head-copy"><h2>Electrical protection</h2><p class="head-note">${p.protections.length} protections on every unit, built in rather than added on.</p></div></div>
 <div class="prot">
   <ul class="prot-list">${p.protections.map((x, i) => `<li>${esc(x)}</li>`).join('')}</ul>
-  <dl class="prot-facts">${[['Isolation', 'Isolation'], ['Emergency push button', 'Emergency Push Button'], ['Impact protection', 'Mechanical Impact Protection']].map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(specVal(p, n))}</dd></div>`).join('')}</dl>
+  <dl class="prot-facts">${[['Isolation', 'Isolation']].map(([k, n]) => `<div><dt>${k}</dt><dd>${esc(specVal(p, n))}</dd></div>`).join('')}</dl>
 </div>`),
     section({ id: 'use-cases', tone: 'soft' }, `<div class="head-row"><div class="head-copy"><h2>Applications</h2></div>${btn({ label: 'All solutions', href: '/solutions/' })}</div>
 <ul class="apps">${p.useCases.map(u => {
@@ -398,7 +402,6 @@ function page({ route, title, description, main, heroImg, trail, navRoute, ld = 
   // inner pages: no preloader curtain; current nav item marked; page icons added to the sprite
   let pre = PRE.replace(/<!-- Preloader[\s\S]*?<div class="curtain"[\s\S]*?<\/div>\s*/, '');
   for (const r of navRoute || []) pre = pre.replaceAll(`href="/${r}/"`, `href="/${r}/" aria-current="page"`);
-  if (navRoute?.includes('solutions')) pre = pre.replace('aria-controls="solMenu">', 'aria-controls="solMenu" data-current>'); // a button can't take aria-current
   const symbols = [...usedIcons].map(n => {
     const svg = ICONS.ui[n] ?? ICONS.solution[n];
     if (!svg) throw new Error(`icon "${n}" not in content/icons.json`);

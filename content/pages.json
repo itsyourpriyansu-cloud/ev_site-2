@@ -12,8 +12,7 @@
         "2 CCS2 guns",
         "Field-upgradable"
       ],
-      "tagline": "Dual-output CCS2 fast charging that starts at 60 kW and grows to 120 kW in the field, for urban and commercial sites.",
-      "summary": "Start at 60 kW, upgrade to 120 kW without replacing the charger.",
+      "tagline": "Dual-output CCS2 fast charging for urban and commercial sites, with room to grow inside the same cabinet.",
       "features": [
         {
           "icon": "bolt",
@@ -35,8 +34,8 @@
         },
         {
           "icon": "shield",
-          "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "title": "Made for the outdoors",
+          "text": "Runs from −30 °C to +55 °C with no canopy needed, de-rating only above 55 °C.",
           "image": "/assets/img/products/neo-60-120-enclosure.webp"
         }
       ],
@@ -231,16 +230,12 @@
       ],
       "faq": [
         {
-          "q": "Can I start at 60 kW and upgrade later?",
-          "a": "Yes. The base unit has two 30 kW modules. Two more can be added in the field to reach 120 kW, inside the same cabinet."
-        },
-        {
-          "q": "Can both guns charge at the same time?",
-          "a": "Yes. Power is shared between the two guns in module steps, so two vehicles charge at once and power moves to whichever needs it."
+          "q": "Will my site need a new transformer?",
+          "a": "It depends on the load your site already has. The survey checks it, along with DISCOM approvals and any civil works, and the quote lists them separately."
         },
         {
           "q": "Which vehicles can it charge?",
-          "a": "Vehicles with a CCS2 (Combo-2) inlet, which most new electric cars in India use, from 150 to 1000 V DC. Compatibility for buses and commercial vehicles is confirmed per model."
+          "a": "Vehicles with a CCS2 (Combo-2) inlet, which most new electric cars in India use. Compatibility for buses and commercial vehicles is confirmed per model."
         }
       ],
       "type": "DC Fast Charger",
@@ -292,13 +287,12 @@
         "2 CCS2 guns",
         "Six power modules"
       ],
-      "tagline": "Dual-output CCS2 charging at 180 or 240 kW, with per-module load switching for fleet depots and highway sites.",
-      "summary": "Six-module DC charging for fleets, highways and busy public hubs.",
+      "tagline": "Dual-output CCS2 charging for fleet depots, highway corridors and busy public hubs.",
       "features": [
         {
           "icon": "bolt",
           "title": "180 or 240 kW",
-          "text": "Six power modules: 30 kW each for 180 kW, or 40 kW each for 240 kW, with up to 375 A per gun.",
+          "text": "Six power modules: 30 kW each for 180 kW, or 40 kW each for 240 kW.",
           "image": "/assets/img/products/neo-180-240-power.webp"
         },
         {
@@ -308,15 +302,15 @@
           "image": "/assets/img/products/neo-180-240-guns.webp"
         },
         {
-          "icon": "key",
-          "title": "Tap, scan or plug in",
-          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
+          "icon": "refresh",
+          "title": "Starts first time",
+          "text": "If the vehicle handshake fails, the charger retries on its own, up to three times, before anyone has to re-plug.",
           "image": "/assets/img/products/neo-180-240-interface.webp"
         },
         {
           "icon": "shield",
-          "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "title": "Made for the outdoors",
+          "text": "Runs from −30 °C to +55 °C with no canopy needed, de-rating only above 55 °C.",
           "image": "/assets/img/products/neo-180-240-enclosure.webp"
         }
       ],
@@ -516,7 +510,7 @@
         },
         {
           "q": "Will my site need a new transformer?",
-          "a": "Often, at this power. The unit draws up to 270 kVA. The survey covers available load, DISCOM approvals and transformer or civil works, and the quote lists them separately."
+          "a": "Often, at this power. The site survey covers available load, DISCOM approvals and transformer or civil works, and the quote lists them separately."
         },
         {
           "q": "Will it work with our charging software?",
@@ -572,13 +566,12 @@
         "500 A boost",
         "2 CCS2 guns"
       ],
-      "tagline": "Ultra-high-power dual-output CCS2 charging at 360 kW, with 375 A per gun and boost up to 500 A, for larger charging hubs.",
-      "summary": "The flagship: 360 kW and 500 A boost for high-capacity hubs and corridors.",
+      "tagline": "Ultra-high-power dual-output CCS2 charging for highways and larger charging hubs.",
       "features": [
         {
           "icon": "bolt",
-          "title": "360 kW, 500 A boost",
-          "text": "375 A rated per gun, boosting up to 500 A for vehicles that can take it, so stops stay short.",
+          "title": "Boost current",
+          "text": "Each gun runs above its rated current for vehicles that can take it, so stops stay short.",
           "image": "/assets/img/products/neo-360-power.webp"
         },
         {
@@ -588,15 +581,15 @@
           "image": "/assets/img/products/neo-360-guns.webp"
         },
         {
-          "icon": "key",
-          "title": "Tap, scan or plug in",
-          "text": "RFID card, mobile app with OTP, or Auto Charge, which starts registered vehicles on plug-in.",
+          "icon": "refresh",
+          "title": "Starts first time",
+          "text": "If the vehicle handshake fails, the charger retries on its own, up to three times, before anyone has to re-plug.",
           "image": "/assets/img/products/neo-360-interface.webp"
         },
         {
           "icon": "shield",
-          "title": "IP55, IK10, outdoors",
-          "text": "Rated from −30 °C to +55 °C, with nine electrical protections and an emergency stop on every unit.",
+          "title": "Made for the outdoors",
+          "text": "Runs from −30 °C to +55 °C with no canopy needed, de-rating only above 55 °C.",
           "image": "/assets/img/products/neo-360-enclosure.webp"
         }
       ],
@@ -787,16 +780,12 @@
       ],
       "faq": [
         {
-          "q": "What does the 500 A boost do?",
-          "a": "Each gun is rated at 375 A and can boost up to 500 A for vehicles that accept higher current, which shortens charging stops."
-        },
-        {
           "q": "What supply does it need?",
-          "a": "Up to 405 kVA at 415 V AC, 3-phase. Most sites need a dedicated transformer at this power, which the site assessment scopes."
+          "a": "Most sites need a dedicated transformer at this power. The site assessment scopes it, along with DISCOM approvals, and the quote lists it separately."
         },
         {
           "q": "Which vehicles can it charge?",
-          "a": "Vehicles with a CCS2 (Combo-2) inlet, which most new electric cars in India use, from 150 to 1000 V DC. Compatibility for buses and commercial vehicles is confirmed per model."
+          "a": "Vehicles with a CCS2 (Combo-2) inlet, which most new electric cars in India use. Compatibility for buses and commercial vehicles is confirmed per model."
         }
       ],
       "type": "DC Fast Charger",
@@ -952,7 +941,7 @@
           "title": "DC charging solutions for every scale.",
           "sub": "From compact commercial installations to high-power charging infrastructure, Envizon EV offers a comprehensive range of DC charging solutions.",
           "lineupTitle": "Pick a power level.",
-          "lineupIntro": "Six power levels on one platform, grouped by where vehicles stop. Bar heights are to scale.",
+          "lineupIntro": "Six power levels on one platform, grouped by where vehicles stop. Bars are drawn to scale.",
           "chips": [
             "CCS2 · 2 guns",
             "≥ 95% peak efficiency",
@@ -1021,6 +1010,10 @@
             }
           ],
           "units": ["120", "240", "360"]
+        },
+        {
+          "type": "html",
+          "file": "content/explode.html"
         },
         {
           "type": "cards",

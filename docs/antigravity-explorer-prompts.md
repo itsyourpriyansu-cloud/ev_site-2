@@ -1,3 +1,5 @@
+> **Superseded by [`docs/exploded-view-brief.md`](exploded-view-brief.md)** (5 Dec 2026). This brief shows the old NEO cabinet; the new one covers the three EnviQ Smart Series cabinets and adds floating layers.
+
 # Antigravity: "Inside the NEO" explorer images (hover section)
 
 **Your task:** generate the images below for one interactive section, and save each with the exact file name, folder and pixel size given. Don't edit any HTML, CSS or JSON. The site developer builds the section from these files afterwards.

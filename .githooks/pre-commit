@@ -1,0 +1,9 @@
+#!/bin/sh
+# Rebuild before every commit: stop on a broken link, or when content/pages.json changed without rebuilding the pages.
+# Turn on once per clone: git config core.hooksPath .githooks
+node build.mjs > /dev/null || exit 1
+if ! git diff --quiet -- '*.html' 2>/dev/null; then
+  echo "pre-commit: the build changed these pages. Review them, git add them and commit again:"
+  git diff --stat -- '*.html' 2>/dev/null
+  exit 1
+fi

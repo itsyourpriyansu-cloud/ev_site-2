@@ -1,6 +1,7 @@
 // Renders content/pages.json into <route>/index.html (+ 404.html), using index.html as the shell
 // (head, sprite, header, footer, quote dialog), so every page shares one header, footer and form.
 // Run: node build.mjs   (optional: SITE_URL=https://example.com node build.mjs for canonical/og:url/JSON-LD)
+// Before each commit, .githooks/pre-commit reruns this and checks links (turn on once: git config core.hooksPath .githooks).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 
 const root = new URL('.', import.meta.url);
@@ -440,3 +441,28 @@ usedIcons = new Set(); footCta = null;
 written.push(page({ route: '', title: 'Page not found | Envizon EV Solutions', description: 'This page does not exist. Find EV chargers, charging solutions and partner details from Envizon EV Solutions.', main: hero({ eyebrow: '404', title: "This page isn't here.", sub: 'The link may be old, or the page has moved. These will get you back on track.', ctas: [{ label: 'Get a Quote', type: 'GENERAL' }, { label: 'Home', href: '/' }, { label: 'Chargers', href: '/chargers/' }, { label: 'Solutions', href: '/solutions/' }, { label: 'Contact', href: '/contact/' }] }, { route: '404', status: 'PAGE_PENDING' }, [['Page not found']]) }));
 
 console.log(`wrote ${written.length} pages:\n  ${written.join('\n  ')}`);
+
+// ---------- link check: every local href/src must reach a page, file and #id that exist ----------
+const site = Object.fromEntries(['index.html', ...written].map(f => [f, read(f)]));
+const idsOf = {};
+const ids = f => (idsOf[f] ??= new Set([...site[f].matchAll(/\sid="([^"]+)"/g)].map(m => m[1])));
+const broken = [];
+for (const [f, html] of Object.entries(site)) {
+  for (const [, attr, raw] of html.matchAll(/\s(href|src)="([^"]*)"/g)) {
+    const url = raw.replace(/&amp;/g, '&');
+    if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(url)) continue;
+    if (!url) { broken.push(`${f}: empty ${attr}`); continue; }
+    const [path, hash] = url.split('#');
+    let target = f;
+    if (path) {
+      const abs = new URL(path, 'https://x/' + f).pathname.slice(1); // resolve relative links against the page
+      const file = /\.[a-z0-9]+$/i.test(abs) ? abs : (abs ? abs.replace(/\/?$/, '/') : '') + 'index.html';
+      target = file === 'index.html' || file.endsWith('/index.html') || file === '404.html' ? file : null;
+      if (!existsSync(new URL(decodeURIComponent(file), root))) { broken.push(`${f}: ${url} (no such file)`); continue; }
+      if (target && !site[target]) site[target] = read(target);
+    }
+    if (hash && target && !ids(target).has(decodeURIComponent(hash))) broken.push(`${f}: ${url} (no #${hash} on ${target})`);
+  }
+}
+if (broken.length) { console.error(`broken links:\n  ${broken.join('\n  ')}`); process.exit(1); }
+console.log(`links ok in ${Object.keys(site).length} pages`);

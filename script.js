@@ -239,7 +239,7 @@ if (tour) {
   const done = () => stage.classList.remove('wait-3d');
   mv.addEventListener('load', () => { stage.classList.add('is-3d'); done(); });
   mv.addEventListener('error', done);
-  const start = () => { mv.setAttribute('src', MODEL); import('https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js').catch(done); };
+  const start = () => { mv.setAttribute('src', MODEL); import('/assets/vendor/model-viewer.min.js').catch(done); }; // @google/model-viewer 3.5.0 (npm dist), served from this site
   addEventListener('load', () => window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200), { once: true });
 }
 

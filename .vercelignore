@@ -1,0 +1,14 @@
+# Not part of the live site: build inputs, tools, notes and source artwork
+/docs/
+/tools/
+/content/
+/.githooks/
+*.md
+/build.mjs
+/assets/img/EV website images/
+/assets/img/explore/neo-360/layers/
+/assets/img/explore/neo-360/detail/
+/assets/img/explore/neo-360/assembled.webp
+/assets/img/explore/neo-360/xray.webp
+/assets/img/explore/neo-360/exploded.webp
+/assets/img/explore/neo-360/parts.json
